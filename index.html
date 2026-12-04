@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BReFjWoA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B9BFogGM.css">
+    <script type="module" crossorigin src="./assets/index-DLP7nTu7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-5wymZ1xN.css">
   </head>
   <body>
     <header class="app-header">
@@ -76,6 +76,10 @@
           <h2 id="practice-today-heading" class="sidebar-title">Practice today</h2>
           <ul id="practice-list" class="practice-list"></ul>
         </section>
+        <section id="coming-up" class="practice-today coming-up" aria-labelledby="coming-up-heading" hidden>
+          <h2 id="coming-up-heading" class="sidebar-title">Coming up</h2>
+          <ul id="exam-list" class="practice-list"></ul>
+        </section>
         <label class="search-box">
           <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
             <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2" />
@@ -130,22 +134,30 @@
               title="Hide everything but the title and your text (Escape to exit)">Writing mode</button>
             <button id="delete-note-button" class="secondary-button danger" type="button">Delete</button>
           </div>
-          <div class="note-meta">
-            <div id="color-picker" class="color-picker" role="radiogroup" aria-label="Note color"></div>
-            <button id="practice-chip" class="practice-chip" type="button" aria-haspopup="dialog">
-              <svg class="chip-icon" viewBox="0 0 20 20" aria-hidden="true">
-                <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-                <path d="M10 5.5 V10 L13 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              </svg>
-              <span id="practice-chip-label"></span>
-            </button>
-            <span id="note-stats" class="note-stats"></span>
-          </div>
-          <div class="tag-row">
-            <ul id="tag-list" class="tag-list" aria-label="Tags"></ul>
-            <input id="tag-input" class="tag-input" placeholder="Add a tag, like CS 124" aria-label="Add a tag" maxlength="30"
-              autocomplete="off" />
-          </div>
+          <details id="note-details" class="note-details" open>
+            <summary class="note-details-summary">
+              <span class="note-details-label">Details</span>
+              <span id="note-details-text" class="note-details-text"></span>
+            </summary>
+            <div class="note-details-body">
+              <div class="note-meta">
+                <div id="color-picker" class="color-picker" role="radiogroup" aria-label="Note color"></div>
+                <button id="practice-chip" class="practice-chip" type="button" aria-haspopup="dialog">
+                  <svg class="chip-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M10 5.5 V10 L13 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                  <span id="practice-chip-label"></span>
+                </button>
+                <span id="note-stats" class="note-stats"></span>
+              </div>
+              <div class="tag-row">
+                <ul id="tag-list" class="tag-list" aria-label="Tags"></ul>
+                <input id="tag-input" class="tag-input" placeholder="Add a tag, like CS 124" aria-label="Add a tag" maxlength="30"
+                  autocomplete="off" />
+              </div>
+            </div>
+          </details>
           <div id="delete-confirm" class="delete-confirm" role="alertdialog" aria-labelledby="delete-question" hidden>
             <p id="delete-question"></p>
             <button id="confirm-delete-button" class="primary-button danger-fill" type="button">Delete note</button>
@@ -165,13 +177,16 @@
                 <button class="format-button" type="button" data-format="list" title="Bulleted list">List</button>
                 <button class="format-button" type="button" data-format="checklist" title="Checklist you can tick in the preview">Checklist</button>
                 <button class="format-button" type="button" data-format="quote" title="Quote">Quote</button>
-                <button class="format-button" type="button" data-format="link" title="Link to another note by its title">Link to note</button>
+                <button class="format-button" type="button" data-format="link" title="Link to another note by its title">Link</button>
               </div>
-              <button id="template-button" class="small-button template-button" type="button" hidden>
-                Use lecture template
-              </button>
+              <div id="template-row" class="template-row" role="group" aria-labelledby="template-label" hidden>
+                <span id="template-label" class="template-label">Start from a template:</span>
+                <button class="small-button template-button" type="button" data-template="lecture">Lecture</button>
+                <button class="small-button template-button" type="button" data-template="reading">Reading</button>
+                <button class="small-button template-button" type="button" data-template="problems">Problem set</button>
+              </div>
               <textarea id="body-input" class="body-input" spellcheck="true" aria-label="Note text"
-                placeholder="Start typing your note here. Use the buttons above for bold, lists, and headings. Each heading becomes a Quiz me question."></textarea>
+                placeholder="Start typing your note here. Use the buttons above for bold, lists, and headings. Each heading, and each line like **Term**: meaning, becomes a Quiz me question."></textarea>
             </div>
             <div class="pane preview-pane">
               <div class="pane-heading">
@@ -184,7 +199,7 @@
                 <p id="print-tags" class="print-tags"></p>
               </header>
               <article id="preview" class="preview"></article>
-              <section class="backlinks" aria-labelledby="backlinks-heading">
+              <section id="backlinks" class="backlinks" aria-labelledby="backlinks-heading">
                 <h3 id="backlinks-heading" class="backlinks-heading">Linked from <span id="backlink-count" class="backlink-count"></span></h3>
                 <div id="backlink-list" class="backlink-list"></div>
               </section>
@@ -243,7 +258,7 @@
             <button id="graph-close" class="secondary-button" type="button">Close graph</button>
           </div>
           <p id="graph-empty" class="graph-empty" hidden>No notes yet. Make a note or two, link them with
-            <strong>Link to note</strong>, and they'll show up here.</p>
+            <strong>Link</strong>, and they'll show up here.</p>
           <svg id="graph-svg" class="graph-svg" role="group" aria-label="Graph of your notes and the links between them"></svg>
         </section>
 
@@ -338,6 +353,27 @@
       <div class="dialog-actions">
         <button id="close-backup-button" class="secondary-button" type="button">Close</button>
       </div>
+    </dialog>
+
+    <dialog id="exam-dialog" class="backup-dialog practice-dialog" aria-labelledby="exam-heading">
+      <h2 id="exam-heading">Exam date</h2>
+      <p id="exam-for" class="backup-intro"></p>
+      <form id="exam-form" novalidate>
+        <label class="practice-time">
+          <span>Name</span>
+          <input id="exam-name" type="text" maxlength="40" placeholder="Midterm" autocomplete="off" />
+        </label>
+        <label class="practice-time">
+          <span>Date</span>
+          <input id="exam-date" type="date" />
+        </label>
+        <p id="exam-status" class="dialog-status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="remove-exam-button" class="secondary-button danger" type="button">Remove exam</button>
+          <button id="cancel-exam-button" class="secondary-button" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save</button>
+        </div>
+      </form>
     </dialog>
 
     <dialog id="practice-dialog" class="backup-dialog practice-dialog" aria-labelledby="practice-heading">
