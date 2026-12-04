@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AetherNote</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BOXKjzTt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-De_vmbo3.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M10 28 L20 10 L31 24 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity="0.55" />
+          <circle cx="10" cy="28" r="5" fill="var(--mark-a)" />
+          <circle cx="20" cy="10" r="5" fill="var(--mark-b)" />
+          <circle cx="31" cy="24" r="5" fill="var(--mark-c)" />
+        </svg>
+        <div>
+          <h1>AetherNote</h1>
+          <p class="tagline">Take class notes, then quiz yourself on them. Saved in this browser.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-button" class="header-button" type="button" data-choice="auto">
+          <svg class="theme-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <g class="icon-auto">
+              <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M10 3 A7 7 0 0 1 10 17 Z" fill="currentColor" />
+            </g>
+            <g class="icon-light" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="10" cy="10" r="3.5" />
+              <path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" />
+            </g>
+            <g class="icon-dark">
+              <path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8Z" fill="currentColor" />
+            </g>
+          </svg>
+          <span id="theme-label" class="header-button-label">Auto</span>
+        </button>
+        <button id="tour-button" class="header-button" type="button" aria-label="How it works" title="How it works">
+          <span class="tour-button-icon" aria-hidden="true">?</span><span class="header-button-label">How it works</span>
+        </button>
+        <button id="new-note-button" class="primary-button" type="button">+ New<span class="wide-only"> note</span></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="sidebar" aria-label="Notes">
+        <section id="streak" class="streak" aria-label="Study streak" hidden>
+          <svg class="streak-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2c1 3.5-1.5 5.2-1.5 8 0 1.3.8 2.3 2 2.5-.6-2 .6-3.6 2.2-4.8C16.6 9.6 19 12.2 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10.3 9.9 7.9 12 2Z" />
+          </svg>
+          <div>
+            <p id="streak-days" class="streak-days"></p>
+            <p id="streak-detail" class="streak-detail"></p>
+          </div>
+        </section>
+        <section id="practice-today" class="practice-today" aria-labelledby="practice-today-heading" hidden>
+          <h2 id="practice-today-heading" class="sidebar-title">Practice today</h2>
+          <ul id="practice-list" class="practice-list"></ul>
+        </section>
+        <label class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M13 13 L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input id="search-input" class="search-input" type="search" placeholder="Search notes" aria-label="Search notes" autocomplete="off" />
+        </label>
+        <div class="sidebar-heading">
+          <p class="sidebar-title"><span>Your notes</span><span id="note-count" class="note-count"></span></p>
+          <div class="sidebar-buttons">
+            <button id="graph-button" class="small-button" type="button">Graph</button>
+            <button id="backup-button" class="small-button" type="button" aria-haspopup="dialog">Back up</button>
+          </div>
+        </div>
+        <div id="tag-filter" class="tag-filter" role="group" aria-label="Show notes tagged" hidden></div>
+        <ul id="note-list" class="note-list"></ul>
+        <p class="device-note">Your notes are saved on this device only. Use <strong>Back up</strong> to keep a copy.</p>
+      </nav>
+
+      <main id="editor-area" class="editor-area">
+        <div id="empty-state" class="empty-state">
+          <svg class="empty-art" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M20 60 L60 18 L100 52 L60 18" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" />
+            <circle cx="20" cy="60" r="10" fill="var(--mark-a)" />
+            <circle cx="60" cy="18" r="12" fill="var(--mark-b)" />
+            <circle cx="100" cy="52" r="9" fill="var(--mark-c)" />
+          </svg>
+          <h2>Study from your own notes</h2>
+          <p>Write a note for each lecture. Every heading becomes a question, so you can press <strong>Quiz me</strong>
+            to practice, and pick days to practice each week.</p>
+          <p class="supplement-note">AetherNote is a <strong>supplementary</strong> study tool: use it to reinforce what
+            you learn from your textbook, lectures, and practice problems, not as your main way to study.</p>
+          <div class="empty-actions">
+            <button id="example-note-button" class="primary-button" type="button">Try an example note</button>
+            <button id="empty-new-note-button" class="secondary-button" type="button">+ New note</button>
+          </div>
+          <button id="empty-tour-button" class="text-button" type="button">See how it works</button>
+        </div>
+
+        <section id="note-editor" class="note-editor" hidden>
+          <button id="back-to-list" class="back-to-list" type="button">← All notes</button>
+          <div class="editor-toolbar">
+            <input id="title-input" class="title-input" placeholder="Note title" aria-label="Note title" maxlength="120" />
+            <span id="save-state" class="save-state" aria-live="polite"></span>
+            <button id="quiz-button" class="primary-button quiz-button" type="button">Quiz me<span id="quiz-count" class="quiz-count"></span></button>
+            <button id="delete-note-button" class="secondary-button danger" type="button">Delete</button>
+          </div>
+          <div class="note-meta">
+            <div id="color-picker" class="color-picker" role="radiogroup" aria-label="Note color"></div>
+            <button id="practice-chip" class="practice-chip" type="button" aria-haspopup="dialog">
+              <svg class="chip-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M10 5.5 V10 L13 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span id="practice-chip-label"></span>
+            </button>
+            <span id="note-stats" class="note-stats"></span>
+          </div>
+          <div class="tag-row">
+            <ul id="tag-list" class="tag-list" aria-label="Tags"></ul>
+            <input id="tag-input" class="tag-input" placeholder="Add a tag, like CS 124" aria-label="Add a tag" maxlength="30"
+              autocomplete="off" />
+          </div>
+          <div id="delete-confirm" class="delete-confirm" role="alertdialog" aria-labelledby="delete-question" hidden>
+            <p id="delete-question"></p>
+            <button id="confirm-delete-button" class="primary-button danger-fill" type="button">Delete note</button>
+            <button id="cancel-delete-button" class="secondary-button" type="button">Keep it</button>
+          </div>
+          <div class="pane-switch" role="group" aria-label="Show">
+            <button class="pane-switch-button" type="button" data-show="write" aria-pressed="true">Write</button>
+            <button class="pane-switch-button" type="button" data-show="preview" aria-pressed="false">Preview</button>
+          </div>
+          <div id="panes" class="panes" data-show="write">
+            <div class="pane write-pane">
+              <label class="pane-label" for="body-input">Write</label>
+              <div class="format-toolbar" role="toolbar" aria-label="Formatting" aria-controls="body-input">
+                <button class="format-button" type="button" data-format="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button>
+                <button class="format-button" type="button" data-format="italic" title="Italic (Ctrl+I)" aria-label="Italic"><em>I</em></button>
+                <button class="format-button" type="button" data-format="heading" title="Heading (Quiz me turns it into a question)">Heading</button>
+                <button class="format-button" type="button" data-format="list" title="Bulleted list">List</button>
+                <button class="format-button" type="button" data-format="quote" title="Quote">Quote</button>
+                <button class="format-button" type="button" data-format="link" title="Link to another note by its title">Link to note</button>
+              </div>
+              <textarea id="body-input" class="body-input" spellcheck="true" aria-label="Note text"
+                placeholder="Start typing your note here. Use the buttons above for bold, lists, and headings. Each heading becomes a Quiz me question."></textarea>
+            </div>
+            <div class="pane preview-pane">
+              <span class="pane-label">Preview</span>
+              <article id="preview" class="preview"></article>
+              <section class="backlinks" aria-labelledby="backlinks-heading">
+                <h3 id="backlinks-heading" class="backlinks-heading">Linked from <span id="backlink-count" class="backlink-count"></span></h3>
+                <div id="backlink-list" class="backlink-list"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="graph-panel" class="graph-panel" aria-labelledby="graph-heading" hidden>
+          <div class="quiz-top">
+            <div>
+              <h2 id="graph-heading" class="quiz-note-title">Your notes, linked</h2>
+              <p class="graph-hint">Each dot is a note, and each line is a link. Drag the dots around, and click one to open it.</p>
+            </div>
+            <button id="graph-close" class="secondary-button" type="button">Close graph</button>
+          </div>
+          <p id="graph-empty" class="graph-empty" hidden>No notes yet. Make a note or two, link them with
+            <strong>Link to note</strong>, and they'll show up here.</p>
+          <svg id="graph-svg" class="graph-svg" role="group" aria-label="Graph of your notes and the links between them"></svg>
+        </section>
+
+        <section id="quiz" class="quiz" aria-labelledby="quiz-note-title" hidden>
+          <div class="quiz-top">
+            <h2 id="quiz-note-title" class="quiz-note-title"></h2>
+            <button class="secondary-button quiz-back" type="button">Back to note</button>
+          </div>
+
+          <div id="quiz-card" class="quiz-card">
+            <div class="quiz-progress">
+              <span id="quiz-progress-label"></span>
+              <span class="quiz-bar" aria-hidden="true"><span id="quiz-bar-fill" class="quiz-bar-fill"></span></span>
+            </div>
+            <p id="quiz-source" class="quiz-source" hidden></p>
+            <p class="quiz-question-label">Question
+              <span id="quiz-missed" class="quiz-missed-badge" hidden>Missed last time</span></p>
+            <h3 id="quiz-question" class="quiz-question"></h3>
+            <div id="quiz-answer" class="preview quiz-answer" hidden></div>
+            <div class="quiz-actions">
+              <button id="show-answer-button" class="primary-button" type="button">Show answer</button>
+              <button id="again-button" class="secondary-button" type="button" hidden>Again</button>
+              <button id="got-it-button" class="primary-button" type="button" hidden>Got it</button>
+            </div>
+          </div>
+
+          <div id="quiz-done" class="quiz-card quiz-done" hidden>
+            <h3>Quiz done</h3>
+            <p id="quiz-score" class="quiz-score"></p>
+            <div id="quiz-retried" class="quiz-retried"></div>
+            <p class="supplement-note">Quizzing reinforces what you’ve studied. Keep your textbook and lectures as your
+              main way to learn, and use this to check what stuck.</p>
+            <div class="quiz-actions">
+              <button id="quiz-again-button" class="primary-button" type="button">Quiz again</button>
+              <button class="secondary-button quiz-back" type="button">Back to note</button>
+            </div>
+          </div>
+
+          <div id="quiz-empty" class="quiz-card quiz-empty" hidden>
+            <h3>Nothing to quiz yet</h3>
+            <p>Give this note a title and some text, and Quiz me will ask you the title. For more than one question, put
+              your cursor on a line, like “What is recursion?”, press <strong>Heading</strong> above the text box, and write
+              the answer on the lines below it.</p>
+            <div class="quiz-actions">
+              <button class="primary-button quiz-back" type="button">Back to note</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="link-popover" class="link-popover" role="dialog" aria-labelledby="popover-title" hidden>
+      <h3 id="popover-title" class="popover-title"></h3>
+      <div id="popover-body" class="popover-body"></div>
+      <div class="popover-actions">
+        <button id="popover-action" class="primary-button" type="button"></button>
+        <button id="popover-close" class="secondary-button" type="button">Close</button>
+      </div>
+    </div>
+
+    <dialog id="backup-dialog" class="backup-dialog" aria-labelledby="backup-heading">
+      <h2 id="backup-heading">Back up or restore</h2>
+      <p class="backup-intro">Your notes are saved only in this browser. Copy a backup now and then, and keep it somewhere
+        safe, like an email to yourself.</p>
+      <section class="backup-section">
+        <h3>Back up</h3>
+        <button id="copy-backup-button" class="primary-button" type="button">Copy backup</button>
+        <textarea id="backup-text" class="backup-text" rows="5" readonly aria-label="Backup text" hidden></textarea>
+        <p id="copy-status" class="dialog-status" aria-live="polite"></p>
+      </section>
+      <section class="backup-section">
+        <h3>Restore</h3>
+        <label class="backup-label" for="restore-text">Paste a backup you copied earlier. Notes already here are kept.</label>
+        <textarea id="restore-text" class="backup-text" rows="5" placeholder="Paste the backup text here"></textarea>
+        <button id="restore-button" class="primary-button" type="button">Restore notes</button>
+        <p id="restore-status" class="dialog-status" aria-live="polite"></p>
+      </section>
+      <div class="dialog-actions">
+        <button id="close-backup-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="practice-dialog" class="backup-dialog practice-dialog" aria-labelledby="practice-heading">
+      <h2 id="practice-heading">Schedule practice</h2>
+      <p id="practice-for" class="backup-intro"></p>
+      <fieldset class="practice-days">
+        <legend>Days</legend>
+        <div class="day-toggles">
+            <label class="day-toggle"><input type="checkbox" value="1" /><span>Mon</span></label>
+            <label class="day-toggle"><input type="checkbox" value="2" /><span>Tue</span></label>
+            <label class="day-toggle"><input type="checkbox" value="3" /><span>Wed</span></label>
+            <label class="day-toggle"><input type="checkbox" value="4" /><span>Thu</span></label>
+            <label class="day-toggle"><input type="checkbox" value="5" /><span>Fri</span></label>
+            <label class="day-toggle"><input type="checkbox" value="6" /><span>Sat</span></label>
+            <label class="day-toggle"><input type="checkbox" value="0" /><span>Sun</span></label>
+        </div>
+      </fieldset>
+      <label class="practice-time">
+        <span>Time</span>
+        <input id="practice-time" type="time" />
+      </label>
+      <p id="practice-status" class="dialog-status" aria-live="polite"></p>
+      <div class="practice-calendar">
+        <a id="calendar-link" class="secondary-button calendar-link" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <p class="backup-label">Saves this schedule and opens Google Calendar with a weekly event, so your phone can remind you.
+          The event's name includes this note's title.</p>
+      </div>
+      <div class="dialog-actions">
+        <button id="remove-practice-button" class="secondary-button danger" type="button">Remove schedule</button>
+        <button id="cancel-practice-button" class="secondary-button" type="button">Cancel</button>
+        <button id="save-practice-button" class="primary-button" type="button">Save</button>
+      </div>
+    </dialog>
+
+    <div id="tour" class="tour" hidden>
+      <div id="tour-spotlight" class="tour-spotlight" aria-hidden="true"></div>
+      <section id="tour-card" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title"
+        aria-describedby="tour-text">
+        <p id="tour-step" class="tour-step"></p>
+        <h2 id="tour-title" class="tour-title"></h2>
+        <p id="tour-text" class="tour-text"></p>
+        <div class="tour-actions">
+          <button id="tour-skip" class="text-button" type="button">Skip tour</button>
+          <button id="tour-back" class="secondary-button" type="button">Back</button>
+          <button id="tour-next" class="primary-button" type="button">Next</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="status" class="status" role="status">
+      <span id="status-text"></span>
+      <button id="status-action" class="status-action" type="button" hidden></button>
+    </div>
+  </body>
+</html>
