@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BOXKjzTt.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-De_vmbo3.css">
+    <script type="module" crossorigin src="./assets/index-DQ56AxdG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CM0N8PSk.css">
   </head>
   <body>
     <header class="app-header">
@@ -191,7 +191,20 @@
             <p class="quiz-question-label">Question
               <span id="quiz-missed" class="quiz-missed-badge" hidden>Missed last time</span></p>
             <h3 id="quiz-question" class="quiz-question"></h3>
-            <div id="quiz-answer" class="preview quiz-answer" hidden></div>
+            <label id="typed-answer-area" class="typed-answer">
+              <span class="typed-answer-label">Type what you remember (optional)</span>
+              <textarea id="typed-answer" class="typed-answer-input" rows="2" autocomplete="off"></textarea>
+            </label>
+            <div id="answer-compare" class="answer-compare" hidden>
+              <div id="your-answer-column" class="compare-column">
+                <p class="compare-label">You wrote</p>
+                <p id="your-answer" class="your-answer"></p>
+              </div>
+              <div class="compare-column">
+                <p class="compare-label">The note says</p>
+                <div id="quiz-answer" class="preview quiz-answer"></div>
+              </div>
+            </div>
             <div class="quiz-actions">
               <button id="show-answer-button" class="primary-button" type="button">Show answer</button>
               <button id="again-button" class="secondary-button" type="button" hidden>Again</button>
