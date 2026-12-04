@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DSXnr_Uu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dxh6MD3F.css">
+    <script type="module" crossorigin src="./assets/index-BReFjWoA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B9BFogGM.css">
   </head>
   <body>
     <header class="app-header">
@@ -174,7 +174,15 @@
                 placeholder="Start typing your note here. Use the buttons above for bold, lists, and headings. Each heading becomes a Quiz me question."></textarea>
             </div>
             <div class="pane preview-pane">
-              <span class="pane-label">Preview</span>
+              <div class="pane-heading">
+                <span class="pane-label">Preview</span>
+                <button id="print-button" class="small-button print-button" type="button"
+                  title="Print this note, or save it as a PDF">Print</button>
+              </div>
+              <header class="print-header">
+                <h1 id="print-title" class="print-title"></h1>
+                <p id="print-tags" class="print-tags"></p>
+              </header>
               <article id="preview" class="preview"></article>
               <section class="backlinks" aria-labelledby="backlinks-heading">
                 <h3 id="backlinks-heading" class="backlinks-heading">Linked from <span id="backlink-count" class="backlink-count"></span></h3>
