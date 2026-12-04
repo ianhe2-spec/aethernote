@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DQ56AxdG.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CM0N8PSk.css">
+    <script type="module" crossorigin src="./assets/index-C9KyDp5G.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BukQXXxe.css">
   </head>
   <body>
     <header class="app-header">
@@ -182,7 +182,7 @@
             <button class="secondary-button quiz-back" type="button">Back to note</button>
           </div>
 
-          <div id="quiz-card" class="quiz-card">
+          <div id="quiz-card" class="quiz-card" tabindex="-1">
             <div class="quiz-progress">
               <span id="quiz-progress-label"></span>
               <span class="quiz-bar" aria-hidden="true"><span id="quiz-bar-fill" class="quiz-bar-fill"></span></span>
@@ -210,6 +210,7 @@
               <button id="again-button" class="secondary-button" type="button" hidden>Again</button>
               <button id="got-it-button" class="primary-button" type="button" hidden>Got it</button>
             </div>
+            <p class="quiz-shortcuts">Keyboard: <kbd>Space</kbd> shows the answer · <kbd>1</kbd> Again · <kbd>2</kbd> Got it</p>
           </div>
 
           <div id="quiz-done" class="quiz-card quiz-done" hidden>
