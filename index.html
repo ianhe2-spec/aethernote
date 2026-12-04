@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BFkFvikc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BqHr40Oy.css">
+    <script type="module" crossorigin src="./assets/index-DvOloD8m.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CxseMUAZ.css">
   </head>
   <body>
     <header class="app-header">
@@ -87,6 +87,7 @@
           <p class="sidebar-title"><span>Your notes</span><span id="note-count" class="note-count"></span></p>
           <div class="sidebar-buttons">
             <button id="graph-button" class="small-button" type="button">Graph</button>
+            <button id="stats-button" class="small-button" type="button">Stats</button>
             <button id="backup-button" class="small-button" type="button" aria-haspopup="dialog">Back up</button>
           </div>
         </div>
@@ -173,6 +174,48 @@
                 <div id="backlink-list" class="backlink-list"></div>
               </section>
             </div>
+          </div>
+        </section>
+
+        <section id="stats-panel" class="stats-panel" aria-labelledby="stats-heading" hidden>
+          <div class="quiz-top">
+            <div>
+              <h2 id="stats-heading" class="quiz-note-title">Your study stats</h2>
+              <p class="graph-hint">From the quizzes and focus sessions finished in this browser.</p>
+            </div>
+            <button id="stats-close" class="secondary-button" type="button">Close stats</button>
+          </div>
+          <div class="stat-tiles">
+            <div class="stat-tile"><span id="stat-week" class="stat-value"></span><span class="stat-label">questions this week</span></div>
+            <div class="stat-tile"><span id="stat-month" class="stat-value"></span><span class="stat-label">questions this month</span></div>
+            <div class="stat-tile"><span id="stat-streak" class="stat-value"></span><span class="stat-label">day streak now</span></div>
+            <div class="stat-tile"><span id="stat-best" class="stat-value"></span><span class="stat-label">best streak, in days</span></div>
+          </div>
+          <section class="stats-card" aria-labelledby="chart-heading">
+            <h3 id="chart-heading">Questions practiced, last 30 days</h3>
+            <div class="chart-area">
+              <svg id="stats-chart" class="stats-chart" role="img" aria-labelledby="chart-heading"></svg>
+              <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+            </div>
+            <p id="chart-empty" class="stats-empty" hidden>No quizzes finished in the last 30 days yet. Finish one and it
+              shows up here.</p>
+            <details class="chart-table">
+              <summary>Show as a table</summary>
+              <table>
+                <thead><tr><th scope="col">Day</th><th scope="col">Questions</th></tr></thead>
+                <tbody id="chart-table-body"></tbody>
+              </table>
+            </details>
+          </section>
+          <div class="stats-columns">
+            <section class="stats-card" aria-labelledby="missed-heading">
+              <h3 id="missed-heading">Missed in your last quizzes</h3>
+              <ul id="stats-missed" class="stats-list"></ul>
+            </section>
+            <section class="stats-card" aria-labelledby="stale-heading">
+              <h3 id="stale-heading">Classes not quizzed in 7+ days</h3>
+              <ul id="stats-stale" class="stats-list"></ul>
+            </section>
           </div>
         </section>
 
