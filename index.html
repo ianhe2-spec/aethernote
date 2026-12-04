@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BgDBcjyG.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CyRDxcGg.css">
+    <script type="module" crossorigin src="./assets/index-BFkFvikc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BqHr40Oy.css">
   </head>
   <body>
     <header class="app-header">
@@ -53,6 +53,16 @@
 
     <div class="workspace">
       <nav class="sidebar" aria-label="Notes">
+        <section id="timer" class="timer" aria-label="Study timer">
+          <div class="timer-face">
+            <span id="timer-mode" class="timer-mode">Focus</span>
+            <span id="timer-clock" class="timer-clock" role="timer">25:00</span>
+          </div>
+          <div class="timer-actions">
+            <button id="timer-start" class="small-button timer-start" type="button">Start</button>
+            <button id="timer-reset" class="small-button" type="button">Reset</button>
+          </div>
+        </section>
         <section id="streak" class="streak" aria-label="Study streak" hidden>
           <svg class="streak-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2c1 3.5-1.5 5.2-1.5 8 0 1.3.8 2.3 2 2.5-.6-2 .6-3.6 2.2-4.8C16.6 9.6 19 12.2 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10.3 9.9 7.9 12 2Z" />
