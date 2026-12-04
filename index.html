@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DU7_lST9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DmalpCiu.css">
+    <script type="module" crossorigin src="./assets/index-BlfDmpPk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BR0BpECo.css">
   </head>
   <body>
     <header class="app-header">
@@ -118,10 +118,13 @@
 
         <section id="note-editor" class="note-editor" hidden>
           <button id="back-to-list" class="back-to-list" type="button">← All notes</button>
+          <button id="exit-writing-button" class="secondary-button exit-writing" type="button">Exit writing mode</button>
           <div class="editor-toolbar">
             <input id="title-input" class="title-input" placeholder="Note title" aria-label="Note title" maxlength="120" />
             <span id="save-state" class="save-state" aria-live="polite"></span>
             <button id="quiz-button" class="primary-button quiz-button" type="button">Quiz me<span id="quiz-count" class="quiz-count"></span></button>
+            <button id="writing-mode-button" class="secondary-button" type="button"
+              title="Hide everything but the title and your text (Escape to exit)">Writing mode</button>
             <button id="delete-note-button" class="secondary-button danger" type="button">Delete</button>
           </div>
           <div class="note-meta">
