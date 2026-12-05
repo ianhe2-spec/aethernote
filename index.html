@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BuWE50Gv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D9Yttn2c.css">
+    <script type="module" crossorigin src="./assets/index-eKYQPAkI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DDudD1CK.css">
   </head>
   <body>
     <header class="app-header">
@@ -85,7 +85,7 @@
             <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2" />
             <path d="M13 13 L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           </svg>
-          <input id="search-input" class="search-input" type="search" placeholder="Search notes" aria-label="Search notes" autocomplete="off" />
+          <input id="search-input" class="search-input" type="search" placeholder="Search notes" aria-label="Search notes" title="Tip: Ctrl+K (⌘K on a Mac) jumps to a note by its title" autocomplete="off" />
         </label>
         <div class="sidebar-heading">
           <p class="sidebar-title"><span>Your notes</span><span id="note-count" class="note-count"></span></p>
@@ -179,6 +179,7 @@
                 <button class="format-button" type="button" data-format="checklist" title="Checklist you can tick in the preview">Checklist</button>
                 <button class="format-button" type="button" data-format="quote" title="Quote">Quote</button>
                 <button class="format-button" type="button" data-format="link" title="Link to another note by its title">Link</button>
+                <button class="format-button" type="button" data-format="blank" title="Hide the selected words, so Quiz me asks you to fill them in">Blank</button>
               </div>
               <div id="template-row" class="template-row" role="group" aria-labelledby="template-label" hidden>
                 <span id="template-label" class="template-label">Start from a template:</span>
@@ -354,6 +355,13 @@
       <div class="dialog-actions">
         <button id="close-backup-button" class="secondary-button" type="button">Close</button>
       </div>
+    </dialog>
+
+    <dialog id="switcher" class="backup-dialog switcher" aria-label="Jump to a note">
+      <input id="switcher-input" class="switcher-input" type="text" placeholder="Type part of a note's title" role="combobox"
+        aria-label="Find a note to open" aria-controls="switcher-list" aria-expanded="true" autocomplete="off" />
+      <ul id="switcher-list" class="switcher-list" role="listbox" aria-label="Matching notes"></ul>
+      <p class="switcher-hint">↑ ↓ to choose · Enter to open · Esc to close</p>
     </dialog>
 
     <dialog id="exam-dialog" class="backup-dialog practice-dialog" aria-labelledby="exam-heading">
