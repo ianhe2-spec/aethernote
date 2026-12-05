@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DLP7nTu7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-5wymZ1xN.css">
+    <script type="module" crossorigin src="./assets/index-BuWE50Gv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9Yttn2c.css">
   </head>
   <body>
     <header class="app-header">
@@ -134,6 +134,7 @@
               title="Hide everything but the title and your text (Escape to exit)">Writing mode</button>
             <button id="delete-note-button" class="secondary-button danger" type="button">Delete</button>
           </div>
+          <p id="title-warning" class="title-warning" role="status" hidden></p>
           <details id="note-details" class="note-details" open>
             <summary class="note-details-summary">
               <span class="note-details-label">Details</span>
@@ -186,7 +187,7 @@
                 <button class="small-button template-button" type="button" data-template="problems">Problem set</button>
               </div>
               <textarea id="body-input" class="body-input" spellcheck="true" aria-label="Note text"
-                placeholder="Start typing your note here. Use the buttons above for bold, lists, and headings. Each heading, and each line like **Term**: meaning, becomes a Quiz me question."></textarea>
+                placeholder="Start typing your note here. Use the buttons above for bold, lists, and headings. Headings, lines like **Term**: meaning, and {{words in double braces}} become Quiz me questions."></textarea>
             </div>
             <div class="pane preview-pane">
               <div class="pane-heading">
