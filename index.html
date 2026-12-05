@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-eKYQPAkI.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DDudD1CK.css">
+    <script type="module" crossorigin src="./assets/index-DNBVsvDP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BWtG5stR.css">
   </head>
   <body>
     <header class="app-header">
@@ -70,6 +70,12 @@
           <div>
             <p id="streak-days" class="streak-days"></p>
             <p id="streak-detail" class="streak-detail"></p>
+            <div id="goal-progress" class="goal-progress" hidden>
+              <div id="goal-bar" class="goal-bar" role="progressbar" aria-label="Daily goal" aria-valuemin="0">
+                <span id="goal-fill" class="goal-fill"></span>
+              </div>
+              <p id="goal-text" class="streak-detail"></p>
+            </div>
           </div>
         </section>
         <section id="practice-today" class="practice-today" aria-labelledby="practice-today-heading" hidden>
@@ -193,6 +199,8 @@
             <div class="pane preview-pane">
               <div class="pane-heading">
                 <span class="pane-label">Preview</span>
+                <button id="download-button" class="small-button print-button" type="button"
+                  title="Save this note as a Markdown (.md) file for other apps">Download</button>
                 <button id="print-button" class="small-button print-button" type="button"
                   title="Print this note, or save it as a PDF">Print</button>
               </div>
@@ -223,6 +231,19 @@
             <div class="stat-tile"><span id="stat-streak" class="stat-value"></span><span class="stat-label">day streak now</span></div>
             <div class="stat-tile"><span id="stat-best" class="stat-value"></span><span class="stat-label">best streak, in days</span></div>
           </div>
+          <section class="stats-card" aria-labelledby="goal-heading">
+            <h3 id="goal-heading">Daily goal</h3>
+            <p class="graph-hint">How many quiz questions to practice each day. The streak card in the notes list shows how far along today is.</p>
+            <form id="goal-form" class="goal-form" novalidate>
+              <label class="practice-time goal-field">
+                <span>Questions a day</span>
+                <input id="goal-input" type="number" min="1" max="500" step="1" inputmode="numeric" placeholder="20" />
+              </label>
+              <button class="primary-button" type="submit">Save goal</button>
+              <button id="clear-goal-button" class="secondary-button" type="button">No goal</button>
+            </form>
+            <p id="goal-status" class="dialog-status" aria-live="polite"></p>
+          </section>
           <section class="stats-card" aria-labelledby="chart-heading">
             <h3 id="chart-heading">Questions practiced, last 30 days</h3>
             <div class="chart-area">
@@ -267,6 +288,10 @@
         <section id="quiz" class="quiz" aria-labelledby="quiz-note-title" hidden>
           <div class="quiz-top">
             <h2 id="quiz-note-title" class="quiz-note-title"></h2>
+            <label class="shuffle-switch" title="Ask a note's questions in a random order (the ones missed last time still come first)">
+              <input id="shuffle-input" type="checkbox" />
+              <span>Shuffle</span>
+            </label>
             <button class="secondary-button quiz-back" type="button">Back to note</button>
           </div>
 
@@ -354,6 +379,22 @@
       </section>
       <div class="dialog-actions">
         <button id="close-backup-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="shortcuts" class="backup-dialog" aria-labelledby="shortcuts-heading">
+      <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+      <dl class="shortcut-list">
+        <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>K</kbd></dt><dd>Jump to a note by typing part of its title</dd></div>
+        <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>B</kbd> · <kbd class="mod-key">Ctrl</kbd> <kbd>I</kbd></dt><dd>Bold or italic, while writing</dd></div>
+        <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo, including toolbar buttons and ticked checklist boxes</dd></div>
+        <div class="shortcut-row"><dt><kbd>Enter</kbd></dt><dd>In the title: go to the note's text. In the tag box: add the tag</dd></div>
+        <div class="shortcut-row"><dt><kbd>Space</kbd> · <kbd>1</kbd> · <kbd>2</kbd></dt><dd>In a quiz: show the answer, Again, Got it</dd></div>
+        <div class="shortcut-row"><dt><kbd>Esc</kbd></dt><dd>Leave writing mode, a quiz, the graph, or stats, and close boxes like this one</dd></div>
+        <div class="shortcut-row"><dt><kbd>?</kbd></dt><dd>Show this list (when you're not typing)</dd></div>
+      </dl>
+      <div class="dialog-actions">
+        <button id="close-shortcuts-button" class="secondary-button" type="button">Close</button>
       </div>
     </dialog>
 
