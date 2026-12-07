@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DNBVsvDP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BWtG5stR.css">
+    <script type="module" crossorigin src="./assets/index-BD9AmIpm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B_C1mngl.css">
   </head>
   <body>
     <header class="app-header">
@@ -57,6 +57,8 @@
           <div class="timer-face">
             <span id="timer-mode" class="timer-mode">Focus</span>
             <span id="timer-clock" class="timer-clock" role="timer">25:00</span>
+            <button id="timer-lengths-button" class="timer-lengths" type="button" aria-haspopup="dialog"
+              title="Change how long focus sessions and breaks last">25 / 5 min</button>
           </div>
           <div class="timer-actions">
             <button id="timer-start" class="small-button timer-start" type="button">Start</button>
@@ -81,6 +83,12 @@
         <section id="practice-today" class="practice-today" aria-labelledby="practice-today-heading" hidden>
           <h2 id="practice-today-heading" class="sidebar-title">Practice today</h2>
           <ul id="practice-list" class="practice-list"></ul>
+        </section>
+        <section id="due-today" class="practice-today" aria-labelledby="due-heading" hidden>
+          <h2 id="due-heading" class="sidebar-title">Spaced review</h2>
+          <button id="due-quiz-button" class="practice-item note-color-violet" type="button">
+            <span id="due-text" class="practice-title"></span><span class="practice-when">Quiz</span>
+          </button>
         </section>
         <section id="coming-up" class="practice-today coming-up" aria-labelledby="coming-up-heading" hidden>
           <h2 id="coming-up-heading" class="sidebar-title">Coming up</h2>
@@ -193,8 +201,9 @@
                 <button class="small-button template-button" type="button" data-template="reading">Reading</button>
                 <button class="small-button template-button" type="button" data-template="problems">Problem set</button>
               </div>
-              <textarea id="body-input" class="body-input" spellcheck="true" aria-label="Note text"
+              <textarea id="body-input" class="body-input" spellcheck="true" aria-label="Note text" aria-autocomplete="list" aria-controls="link-suggestions"
                 placeholder="Start typing your note here. Use the buttons above for bold, lists, and headings. Headings, lines like **Term**: meaning, and {{words in double braces}} become Quiz me questions."></textarea>
+              <ul id="link-suggestions" class="link-suggestions" role="listbox" aria-label="Notes to link to" hidden></ul>
             </div>
             <div class="pane preview-pane">
               <div class="pane-heading">
@@ -396,6 +405,27 @@
       <div class="dialog-actions">
         <button id="close-shortcuts-button" class="secondary-button" type="button">Close</button>
       </div>
+    </dialog>
+
+    <dialog id="timer-dialog" class="backup-dialog practice-dialog" aria-labelledby="timer-heading">
+      <h2 id="timer-heading">Timer lengths</h2>
+      <p class="backup-intro">How long each focus session and break lasts. Every finished focus session counts toward your streak.</p>
+      <form id="timer-form" novalidate>
+        <label class="practice-time">
+          <span>Focus, in minutes</span>
+          <input id="focus-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" />
+        </label>
+        <label class="practice-time">
+          <span>Break, in minutes</span>
+          <input id="break-minutes" type="number" min="1" max="60" step="1" inputmode="numeric" />
+        </label>
+        <p id="timer-status" class="dialog-status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="default-lengths-button" class="secondary-button" type="button">Back to 25 / 5</button>
+          <button id="cancel-timer-button" class="secondary-button" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save</button>
+        </div>
+      </form>
     </dialog>
 
     <dialog id="switcher" class="backup-dialog switcher" aria-label="Jump to a note">
