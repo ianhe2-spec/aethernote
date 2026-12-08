@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-B9NKKfNb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D8sYnjtV.css">
+    <script type="module" crossorigin src="./assets/index-oJpTNxen.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C53n87dr.css">
   </head>
   <body>
     <header class="app-header">
@@ -840,6 +840,16 @@
       <div class="dialog-actions">
         <button id="empty-trash-button" class="secondary-button danger" type="button">Empty trash</button>
         <button id="close-trash-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="cram-dialog" class="backup-dialog cram-dialog" aria-labelledby="cram-heading">
+      <h2 id="cram-heading">Cram sheet</h2>
+      <p id="cram-summary" class="backup-intro"></p>
+      <div id="cram-preview" class="cram-sheet" tabindex="0" aria-label="The cram sheet"></div>
+      <div class="dialog-actions">
+        <button id="print-cram-button" class="primary-button" type="button">Print or save as PDF</button>
+        <button id="close-cram-button" class="secondary-button" type="button">Close</button>
       </div>
     </dialog>
 
