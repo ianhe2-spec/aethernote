@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Du8K87Ti.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-W3ToDzfY.css">
+    <script type="module" crossorigin src="./assets/index-Cr8GexM3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-gFyQ152o.css">
   </head>
   <body>
     <header class="app-header">
@@ -166,6 +166,8 @@
         <template id="pin-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8M10 3v6l-3 4h10l-3-4V3M12 13v8" /></svg>
         </template>
+        <button id="check-button" class="text-button trash-button" type="button" aria-haspopup="dialog"
+          title="Look for headings with no text, duplicate questions, broken links, and other things that make Quiz me worse">Check my notes</button>
         <button id="trash-button" class="text-button trash-button" type="button" aria-haspopup="dialog" hidden></button>
         <p class="device-note">Your notes are saved on this device only. Use <strong>Back up</strong> to keep a copy.</p>
       </nav>
@@ -825,6 +827,15 @@
       <div class="dialog-actions">
         <button id="empty-trash-button" class="secondary-button danger" type="button">Empty trash</button>
         <button id="close-trash-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="check-dialog" class="backup-dialog planner-dialog" aria-labelledby="check-heading">
+      <h2 id="check-heading">Check my notes</h2>
+      <p id="check-summary" class="backup-intro" role="status"></p>
+      <ul id="check-list" class="check-list"></ul>
+      <div class="dialog-actions">
+        <button id="close-check-button" class="secondary-button" type="button">Close</button>
       </div>
     </dialog>
 
