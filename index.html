@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-TPbT8mUM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DTHuwLrx.css">
+    <script type="module" crossorigin src="./assets/index-BL8j9IUm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CGvZFJGh.css">
   </head>
   <body>
     <header class="app-header">
@@ -43,6 +43,15 @@
             </g>
           </svg>
           <span id="theme-label" class="header-button-label">Auto</span>
+        </button>
+        <button id="settings-button" class="header-button" type="button" aria-haspopup="dialog" aria-label="Settings" title="Settings">
+          <svg class="theme-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M3 5h14M3 10h14M3 15h14" />
+            <circle cx="7" cy="5" r="1.9" fill="currentColor" />
+            <circle cx="13" cy="10" r="1.9" fill="currentColor" />
+            <circle cx="8" cy="15" r="1.9" fill="currentColor" />
+          </svg>
+          <span class="header-button-label">Settings</span>
         </button>
         <button id="tour-button" class="header-button" type="button" aria-label="How it works" title="How it works">
           <span class="tour-button-icon" aria-hidden="true">?</span><span class="header-button-label">How it works</span>
@@ -235,6 +244,10 @@
                 <button id="print-button" class="small-button print-button" type="button"
                   title="Print this note, or save it as a PDF">Print</button>
               </div>
+              <details id="outline" class="outline" hidden>
+                <summary id="outline-summary" class="outline-summary"></summary>
+                <ul id="outline-list" class="outline-list"></ul>
+              </details>
               <header class="print-header">
                 <h1 id="print-title" class="print-title"></h1>
                 <p id="print-tags" class="print-tags"></p>
@@ -440,6 +453,48 @@
       <div class="dialog-actions">
         <button id="close-shortcuts-button" class="secondary-button" type="button">Close</button>
       </div>
+    </dialog>
+
+    <dialog id="settings-dialog" class="backup-dialog practice-dialog" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Settings</h2>
+      <form id="settings-form" novalidate>
+        <fieldset class="settings-group">
+          <legend>Theme</legend>
+          <div class="settings-choices">
+            <label class="settings-check"><input type="radio" name="settings-theme" value="auto" /> Auto (follows your device)</label>
+            <label class="settings-check"><input type="radio" name="settings-theme" value="light" /> Light</label>
+            <label class="settings-check"><input type="radio" name="settings-theme" value="dark" /> Dark</label>
+          </div>
+        </fieldset>
+        <fieldset class="settings-group">
+          <legend>Study timer</legend>
+          <label class="practice-time">
+            <span>Focus, in minutes</span>
+            <input id="settings-focus" type="number" min="1" max="180" step="1" inputmode="numeric" />
+          </label>
+          <label class="practice-time">
+            <span>Break, in minutes</span>
+            <input id="settings-break" type="number" min="1" max="60" step="1" inputmode="numeric" />
+          </label>
+        </fieldset>
+        <fieldset class="settings-group">
+          <legend>Daily goal</legend>
+          <label class="practice-time">
+            <span>Questions a day (leave empty for no goal)</span>
+            <input id="settings-goal" type="number" min="1" max="500" step="1" inputmode="numeric" placeholder="20" />
+          </label>
+        </fieldset>
+        <fieldset class="settings-group">
+          <legend>Quizzes</legend>
+          <label class="settings-check"><input id="settings-shuffle" type="checkbox" /> Shuffle a note's questions</label>
+          <label class="settings-check"><input id="settings-multiple-choice" type="checkbox" /> Use multiple choice</label>
+        </fieldset>
+        <p id="settings-status" class="dialog-status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="cancel-settings-button" class="secondary-button" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save</button>
+        </div>
+      </form>
     </dialog>
 
     <dialog id="trash-dialog" class="backup-dialog" aria-labelledby="trash-heading">
