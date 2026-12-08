@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-oJpTNxen.js"></script>
+    <script type="module" crossorigin src="./assets/index-BqSOvsMv.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-C53n87dr.css">
   </head>
   <body>
@@ -382,7 +382,7 @@
               <div id="forecast-tooltip" class="chart-tooltip" hidden></div>
             </div>
             <p id="forecast-empty" class="stats-empty" hidden>Nothing is scheduled yet. Finish a quiz, and each question you
-              get right comes back for review after 1, 3, then 7 days.</p>
+              get right comes back for review after 1, 3, and 7 days, then further apart.</p>
             <details class="chart-table">
               <summary>Show as a table</summary>
               <table>
@@ -808,6 +808,7 @@
           <legend>Quizzes</legend>
           <label class="settings-check"><input id="settings-shuffle" type="checkbox" /> Shuffle a note's questions</label>
           <label class="settings-check"><input id="settings-multiple-choice" type="checkbox" /> Use multiple choice</label>
+          <label class="settings-check"><input id="settings-long-review" type="checkbox" /> Space reviews further apart as a question gets well known (14, 30, then 60 days after 1, 3, and 7)</label>
           <label class="practice-time">
             <span>New questions a day (leave empty for no limit)</span>
             <input id="settings-new-limit" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="10" />
