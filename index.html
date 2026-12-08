@@ -4,13 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AetherNote</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="theme-color" content="#1a1740" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-xt6Fv-Bj.js"></script>
+    <script type="module" crossorigin src="./assets/index-yUpjG7-b.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DvQN9fjX.css">
   </head>
   <body>
@@ -730,6 +733,11 @@
           <legend>Quizzes</legend>
           <label class="settings-check"><input id="settings-shuffle" type="checkbox" /> Shuffle a note's questions</label>
           <label class="settings-check"><input id="settings-multiple-choice" type="checkbox" /> Use multiple choice</label>
+        </fieldset>
+        <fieldset class="settings-group">
+          <legend>App</legend>
+          <p id="app-status" class="backup-label"></p>
+          <button id="install-button" class="secondary-button" type="button" hidden>Install AetherNote</button>
         </fieldset>
         <p id="settings-status" class="dialog-status" aria-live="polite"></p>
         <div class="dialog-actions">
