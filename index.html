@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CO5do8PD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D-W6gOOR.css">
+    <script type="module" crossorigin src="./assets/index-xt6Fv-Bj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DvQN9fjX.css">
   </head>
   <body>
     <header class="app-header">
@@ -752,6 +752,23 @@
       <div class="dialog-actions">
         <button id="empty-trash-button" class="secondary-button danger" type="button">Empty trash</button>
         <button id="close-trash-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="plan-dialog" class="backup-dialog" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Study plan</h2>
+      <p id="plan-summary" class="plan-summary"></p>
+      <div id="plan-bar" class="plan-bar" role="progressbar" aria-label="Readiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="plan-bar-fill" class="plan-bar-fill"></div>
+      </div>
+      <p id="plan-breakdown" class="backup-intro"></p>
+      <h3 class="plan-subheading">Day by day</h3>
+      <ol id="plan-days" class="plan-days"></ol>
+      <p id="plan-more" class="backup-label" hidden></p>
+      <p class="backup-label">A question counts 0% until you quiz it, then 25%, 50%, 75%, and 100% as you get it right again and again in spaced review; one that's overdue for review loses 25 points. The plan spreads what's left (least known first) evenly through exam day.</p>
+      <div class="dialog-actions">
+        <button id="start-plan-button" class="primary-button" type="button">Start today's plan</button>
+        <button id="close-plan-button" class="secondary-button" type="button">Close</button>
       </div>
     </dialog>
 
