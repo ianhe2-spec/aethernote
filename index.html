@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Ce6fkLhh.js"></script>
+    <script type="module" crossorigin src="./assets/index-CxdIUnZZ.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-W3ToDzfY.css">
   </head>
   <body>
@@ -786,6 +786,11 @@
           <legend>Quizzes</legend>
           <label class="settings-check"><input id="settings-shuffle" type="checkbox" /> Shuffle a note's questions</label>
           <label class="settings-check"><input id="settings-multiple-choice" type="checkbox" /> Use multiple choice</label>
+          <label class="practice-time">
+            <span>New questions a day (leave empty for no limit)</span>
+            <input id="settings-new-limit" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="10" />
+          </label>
+          <p class="backup-label">Short on time and today's study plan add no more never-quizzed questions than this each day, so reviews aren't buried. Quizzing a whole note or class still asks everything.</p>
         </fieldset>
         <fieldset class="settings-group">
           <legend>App</legend>
