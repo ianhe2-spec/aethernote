@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BSfHahBw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DCgwQswO.css">
+    <script type="module" crossorigin src="./assets/index-B9NKKfNb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D8sYnjtV.css">
   </head>
   <body>
     <header class="app-header">
@@ -571,10 +571,18 @@
               <span id="quiz-missed" class="quiz-missed-badge" hidden>Missed last time</span></p>
             <h3 id="quiz-question" class="quiz-question"></h3>
             <div id="reverse-prompt" class="preview reverse-prompt" hidden></div>
-            <label id="typed-answer-area" class="typed-answer">
-              <span id="typed-answer-label" class="typed-answer-label">Type what you remember (optional)</span>
+            <div id="typed-answer-area" class="typed-answer">
+              <label id="typed-answer-label" class="typed-answer-label" for="typed-answer">Type what you remember (optional)</label>
               <textarea id="typed-answer" class="typed-answer-input" rows="2" autocomplete="off"></textarea>
-            </label>
+              <div id="dictation-row" class="dictation-row" hidden>
+                <button id="dictation-button" class="ghost-button dictation-button" type="button" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <span id="dictation-label">Say it</span>
+                </button>
+                <span id="dictation-status" class="dictation-status" role="status"></span>
+              </div>
+              <p id="dictation-note" class="dictation-note" hidden></p>
+            </div>
             <div id="order-area" class="order-area" hidden>
               <p class="typed-answer-label">Put the steps in order, then check</p>
               <ol id="order-list" class="order-list"></ol>
