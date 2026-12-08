@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BzyKkpLn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D4N_YCj7.css">
+    <script type="module" crossorigin src="./assets/index-DwI1flHY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-hmA9OIRu.css">
   </head>
   <body>
     <header class="app-header">
@@ -106,6 +106,7 @@
           <p class="sidebar-title"><span>Your notes</span><span id="note-count" class="note-count"></span></p>
           <div class="sidebar-buttons">
             <button id="graph-button" class="small-button" type="button">Graph</button>
+            <button id="tasks-button" class="small-button" type="button">Tasks</button>
             <button id="stats-button" class="small-button" type="button">Stats</button>
             <button id="backup-button" class="small-button" type="button" aria-haspopup="dialog">Back up</button>
           </div>
@@ -300,6 +301,10 @@
                 <h3 id="backlinks-heading" class="backlinks-heading">Linked from <span id="backlink-count" class="backlink-count"></span></h3>
                 <div id="backlink-list" class="backlink-list"></div>
               </section>
+              <section id="related" class="backlinks" aria-labelledby="related-heading" hidden>
+                <h3 id="related-heading" class="backlinks-heading">You might link to <span id="related-count" class="backlink-count"></span></h3>
+                <ul id="related-list" class="mention-list"></ul>
+              </section>
               <section id="mentions" class="backlinks" aria-labelledby="mentions-heading" hidden>
                 <h3 id="mentions-heading" class="backlinks-heading">Mentioned, not linked <span id="mention-count" class="backlink-count"></span></h3>
                 <ul id="mention-list" class="mention-list"></ul>
@@ -390,6 +395,19 @@
           </div>
         </section>
 
+        <section id="tasks-panel" class="tasks-panel" aria-labelledby="tasks-heading" hidden>
+          <div class="quiz-top">
+            <div>
+              <h2 id="tasks-heading" class="quiz-note-title">Your tasks</h2>
+              <p class="graph-hint">Every unticked checklist item from your notes. Tick one here and it's ticked in its note too.</p>
+            </div>
+            <button id="tasks-close" class="secondary-button" type="button">Close tasks</button>
+          </div>
+          <div id="tasks-list" class="tasks-list"></div>
+          <p id="tasks-empty" class="stats-empty" hidden>No open tasks. Write <code>- [ ] something to do</code> in a note, or press
+            <strong>Checklist</strong> above the text box, and it shows up here.</p>
+        </section>
+
         <section id="graph-panel" class="graph-panel" aria-labelledby="graph-heading" hidden>
           <div class="quiz-top">
             <div>
@@ -398,6 +416,7 @@
             </div>
             <button id="graph-close" class="secondary-button" type="button">Close graph</button>
           </div>
+          <div id="graph-filter" class="tag-filter graph-filter" role="group" aria-label="Show notes tagged" hidden></div>
           <p id="graph-empty" class="graph-empty" hidden>No notes yet. Make a note or two, link them with
             <strong>Link</strong>, and they'll show up here.</p>
           <svg id="graph-svg" class="graph-svg" role="group" aria-label="Graph of your notes and the links between them"></svg>
@@ -429,6 +448,9 @@
             <div class="quiz-progress">
               <span class="quiz-progress-top">
                 <span id="quiz-progress-label"></span>
+                <button id="read-aloud-button" class="star-button" type="button" title="Read the question aloud, and the answer once it's showing (R)" hidden>
+                  <span aria-hidden="true">🔊</span> Read aloud
+                </button>
                 <button id="star-button" class="star-button" type="button" aria-pressed="false" title="Star this question as hard (S)">
                   <span id="star-icon" aria-hidden="true">☆</span> <span id="star-label">Star</span>
                 </button>
@@ -546,6 +568,7 @@
         <div class="shortcut-row"><dt><kbd>Alt</kbd> <kbd>←</kbd> · <kbd>Alt</kbd> <kbd>→</kbd></dt><dd>Back or forward through the notes you've opened (not while typing in a box)</dd></div>
         <div class="shortcut-row"><dt><kbd>Enter</kbd></dt><dd>In the title: go to the note's text. In the tag box: add the tag</dd></div>
         <div class="shortcut-row"><dt><kbd>Space</kbd> · <kbd>1</kbd> · <kbd>2</kbd></dt><dd>In a quiz: show the answer, Again, Got it</dd></div>
+        <div class="shortcut-row"><dt><kbd>R</kbd></dt><dd>In a quiz: read the question (and the answer, once it's showing) aloud</dd></div>
         <div class="shortcut-row"><dt><kbd>S</kbd></dt><dd>In a quiz: star the question as hard, or unstar it</dd></div>
         <div class="shortcut-row"><dt><kbd>1</kbd>–<kbd>4</kbd> · <kbd>Enter</kbd></dt><dd>In a multiple-choice quiz: pick an answer, then go on</dd></div>
         <div class="shortcut-row"><dt><kbd>Esc</kbd></dt><dd>Leave writing mode, a quiz, the graph, or stats, and close boxes like this one</dd></div>
