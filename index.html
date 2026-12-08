@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-93IB6YDV.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bz4c0gin.css">
+    <script type="module" crossorigin src="./assets/index-Cy-S2BC5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BQXMIYIv.css">
   </head>
   <body>
     <header class="app-header">
@@ -402,6 +402,10 @@
               <input id="multiple-choice-input" type="checkbox" />
               <span>Multiple choice</span>
             </label>
+            <label class="shuffle-switch multiple-choice-switch" title="Play a short sound for right answers, Again, and a finished quiz">
+              <input id="sound-input" type="checkbox" />
+              <span>Sound</span>
+            </label>
             <label class="shuffle-switch multiple-choice-switch" title="See the answer and recall the question (instead of multiple choice)">
               <input id="reverse-input" type="checkbox" />
               <span>Reverse</span>
@@ -419,6 +423,7 @@
               </span>
               <span class="quiz-bar" aria-hidden="true"><span id="quiz-bar-fill" class="quiz-bar-fill"></span></span>
             </div>
+            <p id="quiz-nudge" class="quiz-nudge" aria-live="polite"></p>
             <p id="quiz-source" class="quiz-source" hidden></p>
             <p class="quiz-question-label"><span id="quiz-prompt-label">Question</span>
               <span id="quiz-missed" class="quiz-missed-badge" hidden>Missed last time</span></p>
@@ -451,7 +456,8 @@
           </div>
 
           <div id="quiz-done" class="quiz-card quiz-done" hidden>
-            <h3>Quiz done</h3>
+            <div id="confetti" class="confetti" aria-hidden="true"></div>
+            <h3 id="quiz-praise">Quiz done</h3>
             <p id="quiz-score" class="quiz-score"></p>
             <div id="quiz-retried" class="quiz-retried"></div>
             <p class="supplement-note">Quizzing reinforces what you’ve studied. Keep your textbook and lectures as your
