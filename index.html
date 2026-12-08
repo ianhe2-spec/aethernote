@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DOgJBQz5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DZBe-QpI.css">
+    <script type="module" crossorigin src="./assets/index-o0G89IKn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BhF4VGL9.css">
   </head>
   <body>
     <header class="app-header">
@@ -653,6 +653,15 @@
         <textarea id="restore-text" class="backup-text" rows="5" placeholder="Paste the backup text here"></textarea>
         <button id="restore-button" class="primary-button" type="button">Restore notes</button>
         <p id="restore-status" class="dialog-status" aria-live="polite"></p>
+      </section>
+      <section id="export-section" class="backup-section">
+        <h3>Export questions</h3>
+        <label class="backup-label" for="export-scope">Save your quiz questions to study in another app: a text file for Anki's File &gt; Import, or a CSV for a spreadsheet.</label>
+        <select id="export-scope" class="export-scope"></select>
+        <p id="export-count" class="backup-label"></p>
+        <button id="export-anki-button" class="secondary-button" type="button">Download for Anki</button>
+        <button id="export-csv-button" class="secondary-button" type="button">Download CSV</button>
+        <p id="export-status" class="dialog-status" aria-live="polite"></p>
       </section>
       <section class="backup-section">
         <h3>Import Markdown files</h3>
