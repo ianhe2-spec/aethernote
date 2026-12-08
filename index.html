@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BqSOvsMv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C53n87dr.css">
+    <script type="module" crossorigin src="./assets/index-Cm3PLKab.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BY8hUxFP.css">
   </head>
   <body>
     <header class="app-header">
@@ -212,6 +212,8 @@
               <div class="more-list">
                 <button id="daily-note-button" class="more-item" type="button"
                   title="Open today's note, or start it (Ctrl+Alt+D)">Today's note</button>
+                <button id="match-button" class="more-item" type="button"
+                  title="A game: pair this note's bold terms with their meanings">Matching game</button>
                 <button id="find-button" class="more-item" type="button"
                   title="Find words in this note and replace them (Ctrl+F in the text box)">Find and replace</button>
                 <button id="share-button" class="more-item" type="button"
@@ -841,6 +843,21 @@
       <div class="dialog-actions">
         <button id="empty-trash-button" class="secondary-button danger" type="button">Empty trash</button>
         <button id="close-trash-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="match-dialog" class="backup-dialog match-dialog" aria-labelledby="match-heading">
+      <h2 id="match-heading">Matching game</h2>
+      <p class="backup-intro">Press a term, then the meaning that goes with it. A pair that fits turns green.</p>
+      <p class="match-status"><span id="match-clock" role="timer">0:00</span> · <span id="match-mistakes">0 mistakes</span></p>
+      <div class="match-board">
+        <ul id="match-terms" class="match-column" aria-label="Terms"></ul>
+        <ul id="match-definitions" class="match-column" aria-label="Meanings"></ul>
+      </div>
+      <p id="match-result" class="match-result" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="match-again-button" class="primary-button" type="button" hidden>Play again</button>
+        <button id="close-match-button" class="secondary-button" type="button">Close</button>
       </div>
     </dialog>
 
