@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BL8j9IUm.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CGvZFJGh.css">
+    <script type="module" crossorigin src="./assets/index-DmD9mdtu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-K0i6xeo5.css">
   </head>
   <body>
     <header class="app-header">
@@ -28,24 +28,8 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="theme-button" class="header-button" type="button" data-choice="auto">
-          <svg class="theme-icon" viewBox="0 0 20 20" aria-hidden="true">
-            <g class="icon-auto">
-              <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6" />
-              <path d="M10 3 A7 7 0 0 1 10 17 Z" fill="currentColor" />
-            </g>
-            <g class="icon-light" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <circle cx="10" cy="10" r="3.5" />
-              <path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" />
-            </g>
-            <g class="icon-dark">
-              <path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8Z" fill="currentColor" />
-            </g>
-          </svg>
-          <span id="theme-label" class="header-button-label">Auto</span>
-        </button>
         <button id="settings-button" class="header-button" type="button" aria-haspopup="dialog" aria-label="Settings" title="Settings">
-          <svg class="theme-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <svg class="header-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
             <path d="M3 5h14M3 10h14M3 15h14" />
             <circle cx="7" cy="5" r="1.9" fill="currentColor" />
             <circle cx="13" cy="10" r="1.9" fill="currentColor" />
@@ -127,7 +111,7 @@
           </div>
         </div>
         <div id="tag-filter" class="tag-filter" role="group" aria-label="Show notes tagged" hidden></div>
-        <label class="sort-control">
+        <label id="sort-control" class="sort-control">
           <span>Sort</span>
           <select id="sort-select">
             <option value="recent">Last edited</option>
@@ -173,6 +157,17 @@
             <button id="writing-mode-button" class="secondary-button" type="button"
               title="Hide everything but the title and your text (Escape to exit)">Writing mode</button>
             <button id="delete-note-button" class="secondary-button danger" type="button">Delete</button>
+            <details id="more-menu" class="more-menu">
+              <summary class="secondary-button more-summary">More</summary>
+              <div class="more-list">
+                <button id="save-template-button" class="more-item" type="button"
+                  title="Save this note's text as a template that new notes can start from">Save as template</button>
+                <button id="download-button" class="more-item" type="button"
+                  title="Save this note as a Markdown (.md) file for other apps">Download as Markdown</button>
+                <button id="print-button" class="more-item" type="button"
+                  title="Print this note, or save it as a PDF">Print or save as PDF</button>
+              </div>
+            </details>
           </div>
           <p id="title-warning" class="title-warning" role="status" hidden></p>
           <p id="archived-banner" class="archived-banner" hidden>Archived: left out of your notes list, quizzes, and review.
@@ -193,8 +188,6 @@
                   <span id="practice-chip-label"></span>
                 </button>
                 <span id="note-stats" class="note-stats"></span>
-                <button id="save-template-button" class="small-button" type="button"
-                  title="Save this note's text as a template that new notes can start from">Save as template</button>
               </div>
               <div class="tag-row">
                 <ul id="tag-list" class="tag-list" aria-label="Tags"></ul>
@@ -215,6 +208,11 @@
           <div id="panes" class="panes" data-show="write">
             <div class="pane write-pane">
               <label class="pane-label" for="body-input">Write</label>
+              <details id="format-details" class="format-details" open>
+              <summary class="note-details-summary">
+                <span class="note-details-label">Format</span>
+                <span class="note-details-text">Bold, headings, lists, links…</span>
+              </summary>
               <div class="format-toolbar" role="toolbar" aria-label="Formatting" aria-controls="body-input">
                 <button class="format-button" type="button" data-format="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button>
                 <button class="format-button" type="button" data-format="italic" title="Italic (Ctrl+I)" aria-label="Italic"><em>I</em></button>
@@ -225,25 +223,20 @@
                 <button class="format-button" type="button" data-format="link" title="Link to another note by its title">Link</button>
                 <button class="format-button" type="button" data-format="blank" title="Hide the selected words, so Quiz me asks you to fill them in">Blank</button>
               </div>
+              </details>
               <div id="template-row" class="template-row" role="group" aria-labelledby="template-label" hidden>
-                <span id="template-label" class="template-label">Start from a template:</span>
+                <span id="template-label" class="template-label"><span class="wide-only">Start from a </span>template:</span>
                 <button class="small-button template-button" type="button" data-template="lecture">Lecture</button>
                 <button class="small-button template-button" type="button" data-template="reading">Reading</button>
                 <button class="small-button template-button" type="button" data-template="problems">Problem set</button>
                 <span id="saved-templates" class="saved-templates"></span>
               </div>
               <textarea id="body-input" class="body-input" spellcheck="true" aria-label="Note text" aria-autocomplete="list" aria-controls="link-suggestions"
-                placeholder="Start typing your note here. Use the buttons above for bold, lists, and headings. Headings, lines like **Term**: meaning, and {{words in double braces}} become Quiz me questions."></textarea>
+                placeholder="Start typing your note here. Each heading becomes a question for Quiz me. Press How it works to see more."></textarea>
               <ul id="link-suggestions" class="link-suggestions" role="listbox" aria-label="Notes to link to" hidden></ul>
             </div>
             <div class="pane preview-pane">
-              <div class="pane-heading">
-                <span class="pane-label">Preview</span>
-                <button id="download-button" class="small-button print-button" type="button"
-                  title="Save this note as a Markdown (.md) file for other apps">Download</button>
-                <button id="print-button" class="small-button print-button" type="button"
-                  title="Print this note, or save it as a PDF">Print</button>
-              </div>
+              <span class="pane-label">Preview</span>
               <details id="outline" class="outline" hidden>
                 <summary id="outline-summary" class="outline-summary"></summary>
                 <ul id="outline-list" class="outline-list"></ul>
