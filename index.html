@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Cy-S2BC5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BQXMIYIv.css">
+    <script type="module" crossorigin src="./assets/index-BzyKkpLn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D4N_YCj7.css">
   </head>
   <body>
     <header class="app-header">
@@ -279,6 +279,14 @@
             </div>
             <div class="pane preview-pane">
               <span class="pane-label">Preview</span>
+              <label id="hide-blanks-switch" class="shuffle-switch hide-blanks-switch" title="Blur the {{blank}} words; click one to reveal it" hidden>
+                <input id="hide-blanks-input" type="checkbox" />
+                <span>Hide blanks, click to reveal</span>
+              </label>
+              <div id="fold-controls" class="fold-controls" role="group" aria-label="Fold the preview's sections" hidden>
+                <button id="fold-all-button" class="small-button" type="button">Fold all</button>
+                <button id="unfold-all-button" class="small-button" type="button">Unfold all</button>
+              </div>
               <details id="outline" class="outline" hidden>
                 <summary id="outline-summary" class="outline-summary"></summary>
                 <ul id="outline-list" class="outline-list"></ul>
@@ -317,6 +325,10 @@
           <section class="stats-card" aria-labelledby="week-heading">
             <h3 id="week-heading">This week</h3>
             <ul id="week-summary" class="stats-list"></ul>
+          </section>
+          <section class="stats-card" aria-labelledby="achievements-heading">
+            <h3 id="achievements-heading">Achievements</h3>
+            <ul id="achievement-list" class="achievement-list"></ul>
           </section>
           <section class="stats-card" aria-labelledby="calendar-heading">
             <div class="calendar-top">
@@ -742,6 +754,7 @@
         <p id="tour-step" class="tour-step"></p>
         <h2 id="tour-title" class="tour-title"></h2>
         <p id="tour-text" class="tour-text"></p>
+        <p id="tour-try" class="tour-try" role="status" hidden></p>
         <div class="tour-actions">
           <button id="tour-skip" class="text-button" type="button">Skip tour</button>
           <button id="tour-back" class="secondary-button" type="button">Back</button>
