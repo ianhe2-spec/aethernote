@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BMh14UHq.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-COsN6HA_.css">
+    <script type="module" crossorigin src="./assets/index-93IB6YDV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bz4c0gin.css">
   </head>
   <body>
     <header class="app-header">
@@ -171,7 +171,13 @@
           <button id="back-to-list" class="back-to-list" type="button">← All notes</button>
           <button id="exit-writing-button" class="secondary-button exit-writing" type="button">Exit writing mode</button>
           <div class="editor-toolbar">
-            <input id="title-input" class="title-input" placeholder="Note title" aria-label="Note title" maxlength="120" />
+            <div class="title-group">
+              <span class="nav-buttons">
+                <button id="nav-back" class="nav-button" type="button" aria-label="Back to the previous note" title="Back (Alt+Left)">‹</button>
+                <button id="nav-forward" class="nav-button" type="button" aria-label="Forward to the next note" title="Forward (Alt+Right)">›</button>
+              </span>
+              <input id="title-input" class="title-input" placeholder="Note title" aria-label="Note title" maxlength="120" />
+            </div>
             <span id="save-state" class="save-state" aria-live="polite"></span>
             <button id="quiz-button" class="primary-button quiz-button" type="button">Quiz me<span id="quiz-count" class="quiz-count"></span></button>
             <button id="writing-mode-button" class="secondary-button" type="button"
@@ -312,6 +318,18 @@
             <h3 id="week-heading">This week</h3>
             <ul id="week-summary" class="stats-list"></ul>
           </section>
+          <section class="stats-card" aria-labelledby="calendar-heading">
+            <div class="calendar-top">
+              <h3 id="calendar-heading">Study calendar</h3>
+              <div class="calendar-nav">
+                <button id="calendar-prev" class="small-button" type="button" aria-label="Previous month">‹</button>
+                <span id="calendar-month" class="calendar-month" aria-live="polite"></span>
+                <button id="calendar-next" class="small-button" type="button" aria-label="Next month">›</button>
+              </div>
+            </div>
+            <table id="calendar-table" class="calendar-table"></table>
+            <p class="graph-hint">Darker days had more quiz questions; the lightest shade is a focus session with no quiz.</p>
+          </section>
           <section class="stats-card" aria-labelledby="time-heading">
             <h3 id="time-heading">Study time this week</h3>
             <p class="graph-hint">Finished focus sessions, credited to the class of the note that was open.</p>
@@ -350,6 +368,7 @@
             <section class="stats-card" aria-labelledby="missed-heading">
               <h3 id="missed-heading">Missed in your last quizzes</h3>
               <button id="quiz-missed-button" class="primary-button" type="button" hidden>Quiz these questions</button>
+              <button id="quiz-starred-button" class="secondary-button" type="button" hidden>Quiz starred questions</button>
               <ul id="stats-missed" class="stats-list"></ul>
             </section>
             <section class="stats-card" aria-labelledby="stale-heading">
@@ -392,7 +411,12 @@
 
           <div id="quiz-card" class="quiz-card" tabindex="-1">
             <div class="quiz-progress">
-              <span id="quiz-progress-label"></span>
+              <span class="quiz-progress-top">
+                <span id="quiz-progress-label"></span>
+                <button id="star-button" class="star-button" type="button" aria-pressed="false" title="Star this question as hard (S)">
+                  <span id="star-icon" aria-hidden="true">☆</span> <span id="star-label">Star</span>
+                </button>
+              </span>
               <span class="quiz-bar" aria-hidden="true"><span id="quiz-bar-fill" class="quiz-bar-fill"></span></span>
             </div>
             <p id="quiz-source" class="quiz-source" hidden></p>
@@ -501,8 +525,10 @@
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo, including toolbar buttons and ticked checklist boxes</dd></div>
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>F</kbd></dt><dd>Find and replace in the open note, while writing</dd></div>
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd></dt><dd>Open today's note, or start it</dd></div>
+        <div class="shortcut-row"><dt><kbd>Alt</kbd> <kbd>←</kbd> · <kbd>Alt</kbd> <kbd>→</kbd></dt><dd>Back or forward through the notes you've opened (not while typing in a box)</dd></div>
         <div class="shortcut-row"><dt><kbd>Enter</kbd></dt><dd>In the title: go to the note's text. In the tag box: add the tag</dd></div>
         <div class="shortcut-row"><dt><kbd>Space</kbd> · <kbd>1</kbd> · <kbd>2</kbd></dt><dd>In a quiz: show the answer, Again, Got it</dd></div>
+        <div class="shortcut-row"><dt><kbd>S</kbd></dt><dd>In a quiz: star the question as hard, or unstar it</dd></div>
         <div class="shortcut-row"><dt><kbd>1</kbd>–<kbd>4</kbd> · <kbd>Enter</kbd></dt><dd>In a multiple-choice quiz: pick an answer, then go on</dd></div>
         <div class="shortcut-row"><dt><kbd>Esc</kbd></dt><dd>Leave writing mode, a quiz, the graph, or stats, and close boxes like this one</dd></div>
         <div class="shortcut-row"><dt><kbd>?</kbd></dt><dd>Show this list (when you're not typing)</dd></div>
@@ -513,17 +539,29 @@
     </dialog>
 
     <dialog id="rename-class-dialog" class="backup-dialog practice-dialog" aria-labelledby="rename-class-heading">
-      <h2 id="rename-class-heading">Rename class</h2>
+      <h2 id="rename-class-heading">Rename or color a class</h2>
       <p id="rename-class-for" class="backup-intro"></p>
       <form id="rename-class-form" novalidate>
         <label class="practice-time">
           <span>New name</span>
           <input id="rename-class-input" type="text" maxlength="30" autocomplete="off" />
         </label>
+        <label class="practice-time">
+          <span>Color for its notes</span>
+          <select id="rename-class-color" class="class-color-select">
+            <option value="">No color</option>
+            <option value="violet">Violet</option>
+            <option value="blue">Blue</option>
+            <option value="teal">Teal</option>
+            <option value="green">Green</option>
+            <option value="amber">Amber</option>
+            <option value="rose">Rose</option>
+          </select>
+        </label>
         <p id="rename-class-status" class="dialog-status" aria-live="polite"></p>
         <div class="dialog-actions">
           <button id="cancel-rename-class-button" class="secondary-button" type="button">Cancel</button>
-          <button class="primary-button" type="submit">Rename</button>
+          <button class="primary-button" type="submit">Save</button>
         </div>
       </form>
     </dialog>
