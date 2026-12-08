@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-j9KxJrRv.js"></script>
+    <script type="module" crossorigin src="./assets/index-_zS5inXX.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Dz9Z3Uby.css">
   </head>
   <body>
@@ -682,6 +682,7 @@
       <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
       <dl class="shortcut-list">
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>K</kbd></dt><dd>Jump to a note by typing part of its title</dd></div>
+        <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd></dt><dd>Command palette: type what you want to do, like “plan” or “dark”, and press Enter</dd></div>
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>B</kbd> · <kbd class="mod-key">Ctrl</kbd> <kbd>I</kbd></dt><dd>Bold or italic, while writing</dd></div>
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo, including toolbar buttons and ticked checklist boxes</dd></div>
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>F</kbd></dt><dd>Find and replace in the open note, while writing</dd></div>
@@ -903,6 +904,13 @@
         aria-label="Find a note to open" aria-controls="switcher-list" aria-expanded="true" autocomplete="off" />
       <ul id="switcher-list" class="switcher-list" role="listbox" aria-label="Matching notes"></ul>
       <p class="switcher-hint">↑ ↓ to choose · Enter to open · Esc to close</p>
+    </dialog>
+
+    <dialog id="palette" class="backup-dialog switcher" aria-label="Command palette">
+      <input id="palette-input" class="switcher-input" type="text" placeholder="Type a command, like plan, dark, or share" role="combobox"
+        aria-label="Find a command to run" aria-controls="palette-list" aria-expanded="true" autocomplete="off" />
+      <ul id="palette-list" class="switcher-list" role="listbox" aria-label="Matching commands"></ul>
+      <p class="switcher-hint">↑ ↓ to choose · Enter to run · Esc to close</p>
     </dialog>
 
     <dialog id="exam-dialog" class="backup-dialog practice-dialog" aria-labelledby="exam-heading">
