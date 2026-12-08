@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DmD9mdtu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-K0i6xeo5.css">
+    <script type="module" crossorigin src="./assets/index-Tl3K3t5F.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CNdUzDbQ.css">
   </head>
   <body>
     <header class="app-header">
@@ -162,6 +162,8 @@
               <div class="more-list">
                 <button id="save-template-button" class="more-item" type="button"
                   title="Save this note's text as a template that new notes can start from">Save as template</button>
+                <button id="duplicate-button" class="more-item" type="button"
+                  title="Make a copy of this note to start from">Duplicate</button>
                 <button id="download-button" class="more-item" type="button"
                   title="Save this note as a Markdown (.md) file for other apps">Download as Markdown</button>
                 <button id="print-button" class="more-item" type="button"
@@ -193,6 +195,7 @@
                 <ul id="tag-list" class="tag-list" aria-label="Tags"></ul>
                 <input id="tag-input" class="tag-input" placeholder="Add a tag, like CS 124" aria-label="Add a tag" maxlength="30"
                   autocomplete="off" />
+                <div id="tag-suggestions" class="tag-suggestions" role="group" aria-label="Your other tags" hidden></div>
               </div>
             </div>
           </details>
@@ -271,6 +274,11 @@
           <section class="stats-card" aria-labelledby="week-heading">
             <h3 id="week-heading">This week</h3>
             <ul id="week-summary" class="stats-list"></ul>
+          </section>
+          <section class="stats-card" aria-labelledby="time-heading">
+            <h3 id="time-heading">Study time this week</h3>
+            <p class="graph-hint">Finished focus sessions, credited to the class of the note that was open.</p>
+            <ul id="study-time-list" class="stats-list"></ul>
           </section>
           <section class="stats-card" aria-labelledby="goal-heading">
             <h3 id="goal-heading">Daily goal</h3>
@@ -425,6 +433,13 @@
         <textarea id="restore-text" class="backup-text" rows="5" placeholder="Paste the backup text here"></textarea>
         <button id="restore-button" class="primary-button" type="button">Restore notes</button>
         <p id="restore-status" class="dialog-status" aria-live="polite"></p>
+      </section>
+      <section class="backup-section">
+        <h3>Import Markdown files</h3>
+        <label class="backup-label" for="import-files">Pick .md or .txt files, like ones you saved with Download. Each becomes a note
+          named after its file.</label>
+        <input id="import-files" class="import-files" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple />
+        <p id="import-status" class="dialog-status" aria-live="polite"></p>
       </section>
       <div class="dialog-actions">
         <button id="close-backup-button" class="secondary-button" type="button">Close</button>
