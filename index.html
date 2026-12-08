@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DU3ZmuEs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BAs6HgFr.css">
+    <script type="module" crossorigin src="./assets/index-CvAzeVNS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BqdTSW_H.css">
   </head>
   <body>
     <header class="app-header">
@@ -410,6 +410,12 @@
               <button id="clear-goal-button" class="secondary-button" type="button">No goal</button>
             </form>
             <p id="goal-status" class="dialog-status" aria-live="polite"></p>
+          </section>
+          <section class="stats-card" aria-labelledby="trouble-heading">
+            <h3 id="trouble-heading">Trouble questions</h3>
+            <p class="stats-note">Questions you've answered Again in 3 or more quizzes. A question stops being one once you get it right three times in a row in spaced review.</p>
+            <button id="quiz-trouble-button" class="primary-button" type="button" hidden>Quiz these questions</button>
+            <ul id="stats-trouble" class="stats-list"></ul>
           </section>
           <div class="stats-columns">
             <section class="stats-card" aria-labelledby="missed-heading">
