@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Tl3K3t5F.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CNdUzDbQ.css">
+    <script type="module" crossorigin src="./assets/index-Bkqn2ea3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CAiJVqYZ.css">
   </head>
   <body>
     <header class="app-header">
@@ -110,15 +110,35 @@
             <button id="backup-button" class="small-button" type="button" aria-haspopup="dialog">Back up</button>
           </div>
         </div>
+        <div id="backup-nudge" class="backup-nudge" role="status" hidden>
+          <span id="backup-nudge-text"></span>
+          <button id="backup-nudge-button" class="small-button" type="button" aria-haspopup="dialog">Back up now</button>
+        </div>
         <div id="tag-filter" class="tag-filter" role="group" aria-label="Show notes tagged" hidden></div>
-        <label id="sort-control" class="sort-control">
-          <span>Sort</span>
-          <select id="sort-select">
-            <option value="recent">Last edited</option>
-            <option value="title">Title A–Z</option>
-            <option value="score">Lowest quiz score</option>
-          </select>
-        </label>
+        <div id="sort-control" class="list-tools">
+          <button id="select-button" class="small-button" type="button" aria-pressed="false">Select</button>
+          <label class="sort-control">
+            <span>Sort</span>
+            <select id="sort-select">
+              <option value="recent">Last edited</option>
+              <option value="title">Title A–Z</option>
+              <option value="score">Lowest quiz score</option>
+            </select>
+          </label>
+        </div>
+        <div id="select-bar" class="select-bar" role="toolbar" aria-label="Actions for the selected notes" hidden>
+          <span id="select-count" class="select-count" aria-live="polite"></span>
+          <button id="select-all-button" class="small-button" type="button">All</button>
+          <button id="bulk-tag-button" class="small-button" type="button" aria-haspopup="dialog">Tag</button>
+          <button id="bulk-archive-button" class="small-button" type="button">Archive</button>
+          <button id="bulk-delete-button" class="small-button danger" type="button">Delete</button>
+          <button id="select-done-button" class="small-button" type="button">Done</button>
+          <div id="bulk-delete-confirm" class="delete-confirm bulk-delete-confirm" role="alertdialog" aria-labelledby="bulk-delete-question" hidden>
+            <p id="bulk-delete-question"></p>
+            <button id="confirm-bulk-delete-button" class="primary-button danger-fill" type="button">Delete</button>
+            <button id="cancel-bulk-delete-button" class="secondary-button" type="button">Keep them</button>
+          </div>
+        </div>
         <ul id="note-list" class="note-list"></ul>
         <template id="pin-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8M10 3v6l-3 4h10l-3-4V3M12 13v8" /></svg>
@@ -160,6 +180,8 @@
             <details id="more-menu" class="more-menu">
               <summary class="secondary-button more-summary">More</summary>
               <div class="more-list">
+                <button id="find-button" class="more-item" type="button"
+                  title="Find words in this note and replace them (Ctrl+F in the text box)">Find and replace</button>
                 <button id="save-template-button" class="more-item" type="button"
                   title="Save this note's text as a template that new notes can start from">Save as template</button>
                 <button id="duplicate-button" class="more-item" type="button"
@@ -233,6 +255,14 @@
                 <button class="small-button template-button" type="button" data-template="reading">Reading</button>
                 <button class="small-button template-button" type="button" data-template="problems">Problem set</button>
                 <span id="saved-templates" class="saved-templates"></span>
+              </div>
+              <div id="find-bar" class="find-bar" role="search" hidden>
+                <input id="find-input" class="find-input" type="text" placeholder="Find" aria-label="Find in this note" autocomplete="off" />
+                <input id="replace-input" class="find-input" type="text" placeholder="Replace with" aria-label="Replace with" autocomplete="off" />
+                <span id="find-count" class="find-count" aria-live="polite"></span>
+                <button id="find-next-button" class="small-button" type="button">Next</button>
+                <button id="replace-all-button" class="small-button" type="button">Replace all</button>
+                <button id="close-find-button" class="small-button" type="button" aria-label="Close find and replace">×</button>
               </div>
               <textarea id="body-input" class="body-input" spellcheck="true" aria-label="Note text" aria-autocomplete="list" aria-controls="link-suggestions"
                 placeholder="Start typing your note here. Each heading becomes a question for Quiz me. Press How it works to see more."></textarea>
@@ -452,6 +482,7 @@
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>K</kbd></dt><dd>Jump to a note by typing part of its title</dd></div>
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>B</kbd> · <kbd class="mod-key">Ctrl</kbd> <kbd>I</kbd></dt><dd>Bold or italic, while writing</dd></div>
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo, including toolbar buttons and ticked checklist boxes</dd></div>
+        <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>F</kbd></dt><dd>Find and replace in the open note, while writing</dd></div>
         <div class="shortcut-row"><dt><kbd>Enter</kbd></dt><dd>In the title: go to the note's text. In the tag box: add the tag</dd></div>
         <div class="shortcut-row"><dt><kbd>Space</kbd> · <kbd>1</kbd> · <kbd>2</kbd></dt><dd>In a quiz: show the answer, Again, Got it</dd></div>
         <div class="shortcut-row"><dt><kbd>1</kbd>–<kbd>4</kbd> · <kbd>Enter</kbd></dt><dd>In a multiple-choice quiz: pick an answer, then go on</dd></div>
@@ -461,6 +492,38 @@
       <div class="dialog-actions">
         <button id="close-shortcuts-button" class="secondary-button" type="button">Close</button>
       </div>
+    </dialog>
+
+    <dialog id="rename-class-dialog" class="backup-dialog practice-dialog" aria-labelledby="rename-class-heading">
+      <h2 id="rename-class-heading">Rename class</h2>
+      <p id="rename-class-for" class="backup-intro"></p>
+      <form id="rename-class-form" novalidate>
+        <label class="practice-time">
+          <span>New name</span>
+          <input id="rename-class-input" type="text" maxlength="30" autocomplete="off" />
+        </label>
+        <p id="rename-class-status" class="dialog-status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="cancel-rename-class-button" class="secondary-button" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Rename</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="bulk-tag-dialog" class="backup-dialog practice-dialog" aria-labelledby="bulk-tag-heading">
+      <h2 id="bulk-tag-heading">Tag the selected notes</h2>
+      <form id="bulk-tag-form" novalidate>
+        <label class="practice-time">
+          <span id="bulk-tag-for">Tag</span>
+          <input id="bulk-tag-input" type="text" maxlength="30" list="bulk-tag-options" placeholder="Like CS 124" autocomplete="off" />
+          <datalist id="bulk-tag-options"></datalist>
+        </label>
+        <p id="bulk-tag-status" class="dialog-status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="cancel-bulk-tag-button" class="secondary-button" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Add tag</button>
+        </div>
+      </form>
     </dialog>
 
     <dialog id="settings-dialog" class="backup-dialog practice-dialog" aria-labelledby="settings-heading">
