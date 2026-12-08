@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DwI1flHY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-hmA9OIRu.css">
+    <script type="module" crossorigin src="./assets/index-C9iQkHN_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BsZLXZf7.css">
   </head>
   <body>
     <header class="app-header">
@@ -181,11 +181,10 @@
             </div>
             <span id="save-state" class="save-state" aria-live="polite"></span>
             <button id="quiz-button" class="primary-button quiz-button" type="button">Quiz me<span id="quiz-count" class="quiz-count"></span></button>
-            <button id="writing-mode-button" class="secondary-button" type="button"
+            <button id="writing-mode-button" class="ghost-button" type="button"
               title="Hide everything but the title and your text (Escape to exit)">Writing mode</button>
-            <button id="delete-note-button" class="secondary-button danger" type="button">Delete</button>
             <details id="more-menu" class="more-menu">
-              <summary class="secondary-button more-summary">More</summary>
+              <summary class="ghost-button more-summary">More</summary>
               <div class="more-list">
                 <button id="daily-note-button" class="more-item" type="button"
                   title="Open today's note, or start it (Ctrl+Alt+D)">Today's note</button>
@@ -199,6 +198,8 @@
                   title="Save this note as a Markdown (.md) file for other apps">Download as Markdown</button>
                 <button id="print-button" class="more-item" type="button"
                   title="Print this note, or save it as a PDF">Print or save as PDF</button>
+                <button id="delete-note-button" class="more-item more-item-danger" type="button"
+                  title="Move this note to Trash, where it waits 30 days">Delete…</button>
               </div>
             </details>
           </div>
@@ -284,9 +285,8 @@
                 <input id="hide-blanks-input" type="checkbox" />
                 <span>Hide blanks, click to reveal</span>
               </label>
-              <div id="fold-controls" class="fold-controls" role="group" aria-label="Fold the preview's sections" hidden>
-                <button id="fold-all-button" class="small-button" type="button">Fold all</button>
-                <button id="unfold-all-button" class="small-button" type="button">Unfold all</button>
+              <div id="fold-controls" class="fold-controls" hidden>
+                <button id="fold-toggle-button" class="text-button fold-toggle" type="button">Fold all</button>
               </div>
               <details id="outline" class="outline" hidden>
                 <summary id="outline-summary" class="outline-summary"></summary>
@@ -327,44 +327,6 @@
             <div class="stat-tile"><span id="stat-streak" class="stat-value"></span><span class="stat-label">day streak now</span></div>
             <div class="stat-tile"><span id="stat-best" class="stat-value"></span><span class="stat-label">best streak, in days</span></div>
           </div>
-          <section class="stats-card" aria-labelledby="week-heading">
-            <h3 id="week-heading">This week</h3>
-            <ul id="week-summary" class="stats-list"></ul>
-          </section>
-          <section class="stats-card" aria-labelledby="achievements-heading">
-            <h3 id="achievements-heading">Achievements</h3>
-            <ul id="achievement-list" class="achievement-list"></ul>
-          </section>
-          <section class="stats-card" aria-labelledby="calendar-heading">
-            <div class="calendar-top">
-              <h3 id="calendar-heading">Study calendar</h3>
-              <div class="calendar-nav">
-                <button id="calendar-prev" class="small-button" type="button" aria-label="Previous month">‹</button>
-                <span id="calendar-month" class="calendar-month" aria-live="polite"></span>
-                <button id="calendar-next" class="small-button" type="button" aria-label="Next month">›</button>
-              </div>
-            </div>
-            <table id="calendar-table" class="calendar-table"></table>
-            <p class="graph-hint">Darker days had more quiz questions; the lightest shade is a focus session with no quiz.</p>
-          </section>
-          <section class="stats-card" aria-labelledby="time-heading">
-            <h3 id="time-heading">Study time this week</h3>
-            <p class="graph-hint">Finished focus sessions, credited to the class of the note that was open.</p>
-            <ul id="study-time-list" class="stats-list"></ul>
-          </section>
-          <section class="stats-card" aria-labelledby="goal-heading">
-            <h3 id="goal-heading">Daily goal</h3>
-            <p class="graph-hint">How many quiz questions to practice each day. The streak card in the notes list shows how far along today is.</p>
-            <form id="goal-form" class="goal-form" novalidate>
-              <label class="practice-time goal-field">
-                <span>Questions a day</span>
-                <input id="goal-input" type="number" min="1" max="500" step="1" inputmode="numeric" placeholder="20" />
-              </label>
-              <button class="primary-button" type="submit">Save goal</button>
-              <button id="clear-goal-button" class="secondary-button" type="button">No goal</button>
-            </form>
-            <p id="goal-status" class="dialog-status" aria-live="polite"></p>
-          </section>
           <section class="stats-card" aria-labelledby="chart-heading">
             <h3 id="chart-heading">Questions practiced, last 30 days</h3>
             <div class="chart-area">
@@ -380,6 +342,48 @@
                 <tbody id="chart-table-body"></tbody>
               </table>
             </details>
+          </section>
+          <div class="stats-columns">
+            <section class="stats-card" aria-labelledby="week-heading">
+              <h3 id="week-heading">This week</h3>
+              <ul id="week-summary" class="stats-list"></ul>
+            </section>
+            <section class="stats-card" aria-labelledby="calendar-heading">
+              <div class="calendar-top">
+                <h3 id="calendar-heading">Study calendar</h3>
+                <div class="calendar-nav">
+                  <button id="calendar-prev" class="small-button" type="button" aria-label="Previous month">‹</button>
+                  <span id="calendar-month" class="calendar-month" aria-live="polite"></span>
+                  <button id="calendar-next" class="small-button" type="button" aria-label="Next month">›</button>
+                </div>
+              </div>
+              <table id="calendar-table" class="calendar-table"></table>
+              <p class="graph-hint">Darker days had more quiz questions; the lightest shade is a focus session with no quiz.</p>
+            </section>
+          </div>
+          <div class="stats-columns">
+            <section class="stats-card" aria-labelledby="time-heading">
+              <h3 id="time-heading">Study time this week</h3>
+              <p class="graph-hint">Finished focus sessions, credited to the class of the note that was open.</p>
+              <ul id="study-time-list" class="stats-list"></ul>
+            </section>
+            <section class="stats-card" aria-labelledby="achievements-heading">
+              <h3 id="achievements-heading">Achievements</h3>
+              <ul id="achievement-list" class="achievement-list"></ul>
+            </section>
+          </div>
+          <section class="stats-card" aria-labelledby="goal-heading">
+            <h3 id="goal-heading">Daily goal</h3>
+            <p class="graph-hint">How many quiz questions to practice each day. The streak card in the notes list shows how far along today is.</p>
+            <form id="goal-form" class="goal-form" novalidate>
+              <label class="practice-time goal-field">
+                <span>Questions a day</span>
+                <input id="goal-input" type="number" min="1" max="500" step="1" inputmode="numeric" placeholder="20" />
+              </label>
+              <button class="primary-button" type="submit">Save goal</button>
+              <button id="clear-goal-button" class="secondary-button" type="button">No goal</button>
+            </form>
+            <p id="goal-status" class="dialog-status" aria-live="polite"></p>
           </section>
           <div class="stats-columns">
             <section class="stats-card" aria-labelledby="missed-heading">
@@ -425,23 +429,28 @@
         <section id="quiz" class="quiz" aria-labelledby="quiz-note-title" hidden>
           <div class="quiz-top">
             <h2 id="quiz-note-title" class="quiz-note-title"></h2>
-            <label class="shuffle-switch" title="Ask a note's questions in a random order (the ones missed last time still come first)">
-              <input id="shuffle-input" type="checkbox" />
-              <span>Shuffle</span>
-            </label>
-            <label class="shuffle-switch multiple-choice-switch" title="Pick the answer from four, instead of recalling it">
-              <input id="multiple-choice-input" type="checkbox" />
-              <span>Multiple choice</span>
-            </label>
-            <label class="shuffle-switch multiple-choice-switch" title="Play a short sound for right answers, Again, and a finished quiz">
-              <input id="sound-input" type="checkbox" />
-              <span>Sound</span>
-            </label>
-            <label class="shuffle-switch multiple-choice-switch" title="See the answer and recall the question (instead of multiple choice)">
-              <input id="reverse-input" type="checkbox" />
-              <span>Reverse</span>
-            </label>
-            <button class="secondary-button quiz-back" type="button">Back to note</button>
+            <details id="quiz-options" class="more-menu quiz-options">
+              <summary class="ghost-button more-summary">Options</summary>
+              <div class="more-list quiz-options-list">
+                <label class="shuffle-switch" title="Ask a note's questions in a random order (the ones missed last time still come first)">
+                  <input id="shuffle-input" type="checkbox" />
+                  <span>Shuffle</span>
+                </label>
+                <label class="shuffle-switch" title="Pick the answer from four, instead of recalling it">
+                  <input id="multiple-choice-input" type="checkbox" />
+                  <span>Multiple choice</span>
+                </label>
+                <label class="shuffle-switch" title="Play a short sound for right answers, Again, and a finished quiz">
+                  <input id="sound-input" type="checkbox" />
+                  <span>Sound</span>
+                </label>
+                <label class="shuffle-switch" title="See the answer and recall the question (instead of multiple choice)">
+                  <input id="reverse-input" type="checkbox" />
+                  <span>Reverse</span>
+                </label>
+              </div>
+            </details>
+            <button class="ghost-button quiz-back" type="button">Back to note</button>
           </div>
 
           <div id="quiz-card" class="quiz-card" tabindex="-1">
