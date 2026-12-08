@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-o0G89IKn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BhF4VGL9.css">
+    <script type="module" crossorigin src="./assets/index-j9KxJrRv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dz9Z3Uby.css">
   </head>
   <body>
     <header class="app-header">
@@ -284,6 +284,8 @@
                 <button class="format-button" type="button" data-format="quote" title="Quote">Quote</button>
                 <button class="format-button" type="button" data-format="link" title="Link to another note by its title">Link</button>
                 <button class="format-button" type="button" data-format="blank" title="Hide the selected words, so Quiz me asks you to fill them in">Blank</button>
+                <button id="image-button" class="format-button" type="button" title="Add a picture from your device (you can also paste or drop one into the text)">Image</button>
+                <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
                 <button class="format-button" type="button" data-format="table" title="Add a small table to fill in">Table</button>
               </div>
               </details>
@@ -641,6 +643,7 @@
         safe, like an email to yourself.</p>
       <section class="backup-section">
         <h3>Back up</h3>
+        <p class="backup-label">A backup keeps your notes' text, but not their pictures, which stay in this browser.</p>
         <button id="copy-backup-button" class="primary-button" type="button">Copy backup</button>
         <button id="download-backup-button" class="secondary-button" type="button"
           title="Save the backup as a text file you can keep or email to yourself">Download file</button>
@@ -823,7 +826,7 @@
 
     <dialog id="share-dialog" class="backup-dialog" aria-labelledby="share-heading">
       <h2 id="share-heading">Share this note</h2>
-      <p class="backup-intro">Anyone who opens this link can add a copy of this note's title, text, color, and tags. The note travels inside the link itself, so no server keeps it. Quiz history and your other notes are not included.</p>
+      <p class="backup-intro">Anyone who opens this link can add a copy of this note's title, text, color, and tags (not its pictures). The note travels inside the link itself, so no server keeps it. Quiz history and your other notes are not included.</p>
       <div id="share-ready">
         <input id="share-link" class="share-link" type="text" readonly aria-label="Share link" />
         <p id="share-length" class="backup-label"></p>
