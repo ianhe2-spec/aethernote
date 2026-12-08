@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-yUpjG7-b.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DvQN9fjX.css">
+    <script type="module" crossorigin src="./assets/index-BpBjKE2R.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CCqYsnkh.css">
   </head>
   <body>
     <header class="app-header">
@@ -198,6 +198,8 @@
                   title="Open today's note, or start it (Ctrl+Alt+D)">Today's note</button>
                 <button id="find-button" class="more-item" type="button"
                   title="Find words in this note and replace them (Ctrl+F in the text box)">Find and replace</button>
+                <button id="share-button" class="more-item" type="button"
+                  title="Make a link that gives someone a copy of this note">Share link…</button>
                 <button id="history-button" class="more-item" type="button"
                   title="See earlier versions of this note's text and bring one back">History</button>
                 <button id="save-template-button" class="more-item" type="button"
@@ -760,6 +762,30 @@
       <div class="dialog-actions">
         <button id="empty-trash-button" class="secondary-button danger" type="button">Empty trash</button>
         <button id="close-trash-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="share-dialog" class="backup-dialog" aria-labelledby="share-heading">
+      <h2 id="share-heading">Share this note</h2>
+      <p class="backup-intro">Anyone who opens this link can add a copy of this note's title, text, color, and tags. The note travels inside the link itself, so no server keeps it. Quiz history and your other notes are not included.</p>
+      <div id="share-ready">
+        <input id="share-link" class="share-link" type="text" readonly aria-label="Share link" />
+        <p id="share-length" class="backup-label"></p>
+      </div>
+      <p id="share-status" class="dialog-status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button id="copy-share-button" class="primary-button" type="button">Copy link</button>
+        <button id="close-share-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="shared-dialog" class="backup-dialog" aria-labelledby="shared-heading">
+      <h2 id="shared-heading">Add this shared note?</h2>
+      <p id="shared-meta" class="backup-intro"></p>
+      <div id="shared-preview" class="preview history-preview" tabindex="0" aria-label="Preview of the shared note"></div>
+      <div class="dialog-actions">
+        <button id="add-shared-button" class="primary-button" type="button">Add to my notes</button>
+        <button id="skip-shared-button" class="secondary-button" type="button">Not now</button>
       </div>
     </dialog>
 
