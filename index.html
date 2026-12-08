@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BbbDuc-6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CMZYbL2l.css">
+    <script type="module" crossorigin src="./assets/index-DAz4ICTi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwSLGJc1.css">
   </head>
   <body>
     <header class="app-header">
@@ -195,6 +195,8 @@
                   title="Open today's note, or start it (Ctrl+Alt+D)">Today's note</button>
                 <button id="find-button" class="more-item" type="button"
                   title="Find words in this note and replace them (Ctrl+F in the text box)">Find and replace</button>
+                <button id="history-button" class="more-item" type="button"
+                  title="See earlier versions of this note's text and bring one back">History</button>
                 <button id="save-template-button" class="more-item" type="button"
                   title="Save this note's text as a template that new notes can start from">Save as template</button>
                 <button id="duplicate-button" class="more-item" type="button"
@@ -750,6 +752,18 @@
       <div class="dialog-actions">
         <button id="empty-trash-button" class="secondary-button danger" type="button">Empty trash</button>
         <button id="close-trash-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="history-dialog" class="backup-dialog" aria-labelledby="history-heading">
+      <h2 id="history-heading">History</h2>
+      <p class="backup-intro">Earlier versions of this note's text, kept as you edit: about every two minutes, and right away when an edit removes a lot. Pick one to look at it.</p>
+      <ul id="history-list" class="history-list"></ul>
+      <div id="history-preview" class="preview history-preview" tabindex="0" aria-label="Preview of the picked version" hidden></div>
+      <p id="history-status" class="dialog-status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button id="restore-version-button" class="primary-button" type="button" disabled>Restore this version</button>
+        <button id="close-history-button" class="secondary-button" type="button">Close</button>
       </div>
     </dialog>
 
