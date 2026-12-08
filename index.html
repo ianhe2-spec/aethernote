@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-C9iQkHN_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BsZLXZf7.css">
+    <script type="module" crossorigin src="./assets/index-CqDUE0VN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C7ZWmdNc.css">
   </head>
   <body>
     <header class="app-header">
@@ -71,6 +71,7 @@
               <div>
                 <p id="streak-days" class="streak-days"></p>
                 <p id="streak-detail" class="streak-detail"></p>
+                <button id="rest-day-button" class="text-button rest-day-button" type="button" hidden></button>
                 <div id="goal-progress" class="goal-progress" hidden>
                   <div id="goal-bar" class="goal-bar" role="progressbar" aria-label="Daily goal" aria-valuemin="0">
                     <span id="goal-fill" class="goal-fill"></span>
@@ -117,10 +118,14 @@
         </div>
         <div id="tag-filter" class="tag-filter" role="group" aria-label="Show notes tagged" hidden></div>
         <div id="sort-control" class="list-tools">
-          <button id="select-button" class="small-button" type="button" aria-pressed="false">Select</button>
+          <span class="list-tools-buttons">
+            <button id="select-button" class="small-button" type="button" aria-pressed="false">Select</button>
+            <button id="random-note-button" class="small-button" type="button"
+              title="Open a note you haven't looked at in a while">Random</button>
+          </span>
           <label class="sort-control">
-            <span>Sort</span>
-            <select id="sort-select">
+            <span class="sr-only">Sort</span>
+            <select id="sort-select" title="Sort the notes list">
               <option value="recent">Last edited</option>
               <option value="title">Title A–Z</option>
               <option value="score">Lowest quiz score</option>
@@ -399,6 +404,51 @@
           </div>
         </section>
 
+        <section id="test-panel" class="test-panel" aria-labelledby="test-heading" hidden>
+          <div class="quiz-top">
+            <h2 id="test-heading" class="quiz-note-title"></h2>
+            <button id="test-leave" class="ghost-button" type="button">Leave test</button>
+          </div>
+          <div id="test-running" class="quiz-card">
+            <div class="quiz-progress">
+              <span class="quiz-progress-top">
+                <span id="test-progress"></span>
+                <span id="test-clock" class="test-clock" role="timer"></span>
+              </span>
+              <span class="quiz-bar" aria-hidden="true"><span id="test-bar-fill" class="quiz-bar-fill"></span></span>
+            </div>
+            <p class="quiz-question-label">Question</p>
+            <h3 id="test-question" class="quiz-question"></h3>
+            <label class="typed-answer">
+              <span class="typed-answer-label">Your answer</span>
+              <textarea id="test-answer" class="typed-answer-input" rows="4" autocomplete="off"></textarea>
+            </label>
+            <div class="quiz-actions">
+              <button id="test-prev" class="secondary-button" type="button">Previous</button>
+              <button id="test-next" class="primary-button" type="button">Next</button>
+            </div>
+            <p class="quiz-shortcuts">No answers show until the end. You can go back to change an answer.</p>
+          </div>
+          <div id="test-grading" class="quiz-card" hidden>
+            <h3>Check your answers</h3>
+            <p class="graph-hint">Here is what you wrote next to what the note says. Mark each one.</p>
+            <div id="test-review" class="test-review-list"></div>
+            <div class="quiz-actions">
+              <button id="test-score-button" class="primary-button" type="button" disabled>See my score</button>
+            </div>
+            <p id="test-grading-hint" class="quiz-shortcuts">Mark every question to see your score.</p>
+          </div>
+          <div id="test-result" class="quiz-card quiz-done" hidden>
+            <h3 id="test-praise"></h3>
+            <p id="test-score" class="quiz-score"></p>
+            <div id="test-missed" class="quiz-retried"></div>
+            <div class="quiz-actions">
+              <button id="test-again" class="primary-button" type="button">Take another test</button>
+              <button id="test-done" class="secondary-button" type="button">Back to notes</button>
+            </div>
+          </div>
+        </section>
+
         <section id="tasks-panel" class="tasks-panel" aria-labelledby="tasks-heading" hidden>
           <div class="quiz-top">
             <div>
@@ -494,6 +544,8 @@
               <button id="got-it-button" class="primary-button" type="button" hidden>Got it</button>
               <button id="next-button" class="primary-button" type="button" hidden>Next</button>
             </div>
+            <button id="fix-question-button" class="text-button fix-question" type="button"
+              title="Open this question in its note, with its line selected (leaves the quiz)">Fix this question</button>
             <p id="recall-shortcuts" class="quiz-shortcuts">Keyboard: <kbd>Space</kbd> shows the answer · <kbd>1</kbd> Again · <kbd>2</kbd> Got it</p>
             <p id="choice-shortcuts" class="quiz-shortcuts" hidden>Keyboard: <kbd>1</kbd>–<kbd>4</kbd> picks an answer · <kbd>Enter</kbd> goes on</p>
           </div>
