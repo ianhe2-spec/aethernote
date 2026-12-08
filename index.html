@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DFLNJfi3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DcI76jdn.css">
+    <script type="module" crossorigin src="./assets/index-BEnBiYA4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CWpapIyU.css">
   </head>
   <body>
     <header class="app-header">
@@ -92,6 +92,18 @@
               <button id="due-quiz-button" class="practice-item note-color-violet" type="button">
                 <span id="due-text" class="practice-title"></span><span class="practice-when">Quiz</span>
               </button>
+            </section>
+            <section id="session" class="practice-today session" aria-labelledby="session-heading">
+              <h2 id="session-heading" class="sidebar-title">Short on time?</h2>
+              <form id="session-form" class="session-form" novalidate>
+                <label class="session-minutes">
+                  <span>I have</span>
+                  <input id="session-minutes" type="number" min="1" max="120" step="1" value="10" inputmode="numeric" />
+                  <span>minutes</span>
+                </label>
+                <button class="tag-quiz-button" type="submit">Quiz me</button>
+              </form>
+              <p id="session-hint" class="session-hint" role="status"></p>
             </section>
             <section id="coming-up" class="practice-today coming-up" aria-labelledby="coming-up-heading" hidden>
               <h2 id="coming-up-heading" class="sidebar-title">Coming up</h2>
