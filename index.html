@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Bkqn2ea3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CAiJVqYZ.css">
+    <script type="module" crossorigin src="./assets/index-D_bvJhpq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DrjwUk6l.css">
   </head>
   <body>
     <header class="app-header">
@@ -194,6 +194,7 @@
             </details>
           </div>
           <p id="title-warning" class="title-warning" role="status" hidden></p>
+          <p id="score-history" class="score-history" hidden></p>
           <p id="archived-banner" class="archived-banner" hidden>Archived: left out of your notes list, quizzes, and review.
             <button id="unarchive-note-button" class="text-button" type="button">Unarchive</button></p>
           <details id="note-details" class="note-details" open>
@@ -342,6 +343,7 @@
           <div class="stats-columns">
             <section class="stats-card" aria-labelledby="missed-heading">
               <h3 id="missed-heading">Missed in your last quizzes</h3>
+              <button id="quiz-missed-button" class="primary-button" type="button" hidden>Quiz these questions</button>
               <ul id="stats-missed" class="stats-list"></ul>
             </section>
             <section class="stats-card" aria-labelledby="stale-heading">
@@ -437,6 +439,8 @@
         </section>
       </main>
     </div>
+
+    <div id="class-packet" class="class-packet" aria-hidden="true"></div>
 
     <div id="link-popover" class="link-popover" role="dialog" aria-labelledby="popover-title" hidden>
       <h3 id="popover-title" class="popover-title"></h3>
@@ -535,6 +539,14 @@
             <label class="settings-check"><input type="radio" name="settings-theme" value="auto" /> Auto (follows your device)</label>
             <label class="settings-check"><input type="radio" name="settings-theme" value="light" /> Light</label>
             <label class="settings-check"><input type="radio" name="settings-theme" value="dark" /> Dark</label>
+          </div>
+        </fieldset>
+        <fieldset class="settings-group">
+          <legend>Text size</legend>
+          <div class="settings-choices">
+            <label class="settings-check"><input type="radio" name="settings-text-size" value="small" /> Small</label>
+            <label class="settings-check"><input type="radio" name="settings-text-size" value="normal" /> Normal</label>
+            <label class="settings-check"><input type="radio" name="settings-text-size" value="large" /> Large</label>
           </div>
         </fieldset>
         <fieldset class="settings-group">
