@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CqDUE0VN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C7ZWmdNc.css">
+    <script type="module" crossorigin src="./assets/index-BbbDuc-6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CMZYbL2l.css">
   </head>
   <body>
     <header class="app-header">
@@ -263,6 +263,7 @@
                 <button class="format-button" type="button" data-format="quote" title="Quote">Quote</button>
                 <button class="format-button" type="button" data-format="link" title="Link to another note by its title">Link</button>
                 <button class="format-button" type="button" data-format="blank" title="Hide the selected words, so Quiz me asks you to fill them in">Blank</button>
+                <button class="format-button" type="button" data-format="table" title="Add a small table to fill in">Table</button>
               </div>
               </details>
               <div id="template-row" class="template-row" role="group" aria-labelledby="template-label" hidden>
@@ -540,13 +541,15 @@
             </div>
             <div class="quiz-actions">
               <button id="show-answer-button" class="primary-button" type="button">Show answer</button>
-              <button id="again-button" class="secondary-button" type="button" hidden>Again</button>
-              <button id="got-it-button" class="primary-button" type="button" hidden>Got it</button>
+              <button id="again-button" class="secondary-button" type="button" hidden title="You didn't know it: it comes back at the end of this quiz">Again</button>
+              <button id="hard-button" class="secondary-button" type="button" hidden title="Right, but it took effort: it comes back sooner in spaced review">Hard</button>
+              <button id="got-it-button" class="primary-button" type="button" hidden title="Right: it comes back on the usual schedule">Good</button>
+              <button id="easy-button" class="secondary-button" type="button" hidden title="Right, and easy: it comes back later in spaced review">Easy</button>
               <button id="next-button" class="primary-button" type="button" hidden>Next</button>
             </div>
             <button id="fix-question-button" class="text-button fix-question" type="button"
               title="Open this question in its note, with its line selected (leaves the quiz)">Fix this question</button>
-            <p id="recall-shortcuts" class="quiz-shortcuts">Keyboard: <kbd>Space</kbd> shows the answer · <kbd>1</kbd> Again · <kbd>2</kbd> Got it</p>
+            <p id="recall-shortcuts" class="quiz-shortcuts">Keyboard: <kbd>Space</kbd> shows the answer · <kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Good · <kbd>4</kbd> Easy</p>
             <p id="choice-shortcuts" class="quiz-shortcuts" hidden>Keyboard: <kbd>1</kbd>–<kbd>4</kbd> picks an answer · <kbd>Enter</kbd> goes on</p>
           </div>
 
@@ -628,7 +631,7 @@
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd></dt><dd>Open today's note, or start it</dd></div>
         <div class="shortcut-row"><dt><kbd>Alt</kbd> <kbd>←</kbd> · <kbd>Alt</kbd> <kbd>→</kbd></dt><dd>Back or forward through the notes you've opened (not while typing in a box)</dd></div>
         <div class="shortcut-row"><dt><kbd>Enter</kbd></dt><dd>In the title: go to the note's text. In the tag box: add the tag</dd></div>
-        <div class="shortcut-row"><dt><kbd>Space</kbd> · <kbd>1</kbd> · <kbd>2</kbd></dt><dd>In a quiz: show the answer, Again, Got it</dd></div>
+        <div class="shortcut-row"><dt><kbd>Space</kbd> · <kbd>1</kbd>–<kbd>4</kbd></dt><dd>In a quiz: show the answer, then Again, Hard, Good, Easy</dd></div>
         <div class="shortcut-row"><dt><kbd>R</kbd></dt><dd>In a quiz: read the question (and the answer, once it's showing) aloud</dd></div>
         <div class="shortcut-row"><dt><kbd>S</kbd></dt><dd>In a quiz: star the question as hard, or unstar it</dd></div>
         <div class="shortcut-row"><dt><kbd>1</kbd>–<kbd>4</kbd> · <kbd>Enter</kbd></dt><dd>In a multiple-choice quiz: pick an answer, then go on</dd></div>
