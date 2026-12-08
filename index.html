@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-_zS5inXX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dz9Z3Uby.css">
+    <script type="module" crossorigin src="./assets/index-Ce6fkLhh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-W3ToDzfY.css">
   </head>
   <body>
     <header class="app-header">
@@ -868,8 +868,16 @@
 
     <dialog id="history-dialog" class="backup-dialog" aria-labelledby="history-heading">
       <h2 id="history-heading">History</h2>
-      <p class="backup-intro">Earlier versions of this note's text, kept as you edit: about every two minutes, and right away when an edit removes a lot. Pick one to look at it.</p>
+      <p class="backup-intro">Earlier versions of this note's text, kept as you edit: about every two minutes, and right away when an edit removes a lot. Pick one to see what changed since, or to preview it.</p>
       <ul id="history-list" class="history-list"></ul>
+      <div id="history-view" class="history-view" role="group" aria-label="How to show the picked version" hidden>
+        <button class="pane-switch-button" type="button" data-view="changes" aria-pressed="true">Changes</button>
+        <button class="pane-switch-button" type="button" data-view="preview" aria-pressed="false">Preview</button>
+      </div>
+      <div id="history-diff" class="history-diff" tabindex="0" aria-label="What differs between the picked version and your note now" hidden>
+        <p id="history-diff-summary" class="history-diff-summary"></p>
+        <div id="history-diff-lines" class="diff"></div>
+      </div>
       <div id="history-preview" class="preview history-preview" tabindex="0" aria-label="Preview of the picked version" hidden></div>
       <p id="history-status" class="dialog-status" aria-live="polite"></p>
       <div class="dialog-actions">
