@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-D_bvJhpq.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DrjwUk6l.css">
+    <script type="module" crossorigin src="./assets/index-BMh14UHq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-COsN6HA_.css">
   </head>
   <body>
     <header class="app-header">
@@ -180,6 +180,8 @@
             <details id="more-menu" class="more-menu">
               <summary class="secondary-button more-summary">More</summary>
               <div class="more-list">
+                <button id="daily-note-button" class="more-item" type="button"
+                  title="Open today's note, or start it (Ctrl+Alt+D)">Today's note</button>
                 <button id="find-button" class="more-item" type="button"
                   title="Find words in this note and replace them (Ctrl+F in the text box)">Find and replace</button>
                 <button id="save-template-button" class="more-item" type="button"
@@ -284,6 +286,10 @@
                 <h3 id="backlinks-heading" class="backlinks-heading">Linked from <span id="backlink-count" class="backlink-count"></span></h3>
                 <div id="backlink-list" class="backlink-list"></div>
               </section>
+              <section id="mentions" class="backlinks" aria-labelledby="mentions-heading" hidden>
+                <h3 id="mentions-heading" class="backlinks-heading">Mentioned, not linked <span id="mention-count" class="backlink-count"></span></h3>
+                <ul id="mention-list" class="mention-list"></ul>
+              </section>
             </div>
           </div>
         </section>
@@ -377,6 +383,10 @@
               <input id="multiple-choice-input" type="checkbox" />
               <span>Multiple choice</span>
             </label>
+            <label class="shuffle-switch multiple-choice-switch" title="See the answer and recall the question (instead of multiple choice)">
+              <input id="reverse-input" type="checkbox" />
+              <span>Reverse</span>
+            </label>
             <button class="secondary-button quiz-back" type="button">Back to note</button>
           </div>
 
@@ -386,11 +396,12 @@
               <span class="quiz-bar" aria-hidden="true"><span id="quiz-bar-fill" class="quiz-bar-fill"></span></span>
             </div>
             <p id="quiz-source" class="quiz-source" hidden></p>
-            <p class="quiz-question-label">Question
+            <p class="quiz-question-label"><span id="quiz-prompt-label">Question</span>
               <span id="quiz-missed" class="quiz-missed-badge" hidden>Missed last time</span></p>
             <h3 id="quiz-question" class="quiz-question"></h3>
+            <div id="reverse-prompt" class="preview reverse-prompt" hidden></div>
             <label id="typed-answer-area" class="typed-answer">
-              <span class="typed-answer-label">Type what you remember (optional)</span>
+              <span id="typed-answer-label" class="typed-answer-label">Type what you remember (optional)</span>
               <textarea id="typed-answer" class="typed-answer-input" rows="2" autocomplete="off"></textarea>
             </label>
             <div id="choice-list" class="choice-list" role="group" aria-label="Choose an answer" hidden></div>
@@ -401,7 +412,7 @@
                 <p id="your-answer" class="your-answer"></p>
               </div>
               <div class="compare-column">
-                <p class="compare-label">The note says</p>
+                <p id="note-says-label" class="compare-label">The note says</p>
                 <div id="quiz-answer" class="preview quiz-answer"></div>
               </div>
             </div>
@@ -458,6 +469,8 @@
       <section class="backup-section">
         <h3>Back up</h3>
         <button id="copy-backup-button" class="primary-button" type="button">Copy backup</button>
+        <button id="download-backup-button" class="secondary-button" type="button"
+          title="Save the backup as a text file you can keep or email to yourself">Download file</button>
         <textarea id="backup-text" class="backup-text" rows="5" readonly aria-label="Backup text" hidden></textarea>
         <p id="copy-status" class="dialog-status" aria-live="polite"></p>
       </section>
@@ -487,6 +500,7 @@
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>B</kbd> · <kbd class="mod-key">Ctrl</kbd> <kbd>I</kbd></dt><dd>Bold or italic, while writing</dd></div>
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo, including toolbar buttons and ticked checklist boxes</dd></div>
         <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>F</kbd></dt><dd>Find and replace in the open note, while writing</dd></div>
+        <div class="shortcut-row"><dt><kbd class="mod-key">Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd></dt><dd>Open today's note, or start it</dd></div>
         <div class="shortcut-row"><dt><kbd>Enter</kbd></dt><dd>In the title: go to the note's text. In the tag box: add the tag</dd></div>
         <div class="shortcut-row"><dt><kbd>Space</kbd> · <kbd>1</kbd> · <kbd>2</kbd></dt><dd>In a quiz: show the answer, Again, Got it</dd></div>
         <div class="shortcut-row"><dt><kbd>1</kbd>–<kbd>4</kbd> · <kbd>Enter</kbd></dt><dd>In a multiple-choice quiz: pick an answer, then go on</dd></div>
