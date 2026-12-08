@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-C00if6T4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ByL_abaV.css">
+    <script type="module" crossorigin src="./assets/index-DOgJBQz5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DZBe-QpI.css">
   </head>
   <body>
     <header class="app-header">
@@ -124,6 +124,7 @@
           <div class="sidebar-buttons">
             <button id="graph-button" class="small-button" type="button">Graph</button>
             <button id="tasks-button" class="small-button" type="button">Tasks</button>
+            <button id="planner-button" class="small-button" type="button" aria-haspopup="dialog" title="The next 7 days: practice, exams, and reviews due">Planner</button>
             <button id="stats-button" class="small-button" type="button">Stats</button>
             <button id="backup-button" class="small-button" type="button" aria-haspopup="dialog">Back up</button>
           </div>
@@ -799,6 +800,15 @@
       <div class="dialog-actions">
         <button id="empty-trash-button" class="secondary-button danger" type="button">Empty trash</button>
         <button id="close-trash-button" class="secondary-button" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="planner-dialog" class="backup-dialog planner-dialog" aria-labelledby="planner-heading">
+      <h2 id="planner-heading">Planner</h2>
+      <p class="backup-intro">The next 7 days: practice you scheduled on notes, exams, and spaced reviews coming due.</p>
+      <ol id="planner-days" class="planner-days"></ol>
+      <div class="dialog-actions">
+        <button id="close-planner-button" class="secondary-button" type="button">Close</button>
       </div>
     </dialog>
 
