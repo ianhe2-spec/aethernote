@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CxdIUnZZ.js"></script>
+    <script type="module" crossorigin src="./assets/index-Du8K87Ti.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-W3ToDzfY.css">
   </head>
   <body>
@@ -649,6 +649,13 @@
           title="Save the backup as a text file you can keep or email to yourself">Download file</button>
         <textarea id="backup-text" class="backup-text" rows="5" readonly aria-label="Backup text" hidden></textarea>
         <p id="copy-status" class="dialog-status" aria-live="polite"></p>
+      </section>
+      <section id="autosave-section" class="backup-section">
+        <h3>Auto-save to a file</h3>
+        <p id="autosave-status" class="backup-label"></p>
+        <button id="autosave-choose-button" class="secondary-button" type="button">Choose a file…</button>
+        <button id="autosave-resume-button" class="primary-button" type="button" hidden>Resume</button>
+        <button id="autosave-stop-button" class="secondary-button" type="button" hidden>Stop</button>
       </section>
       <section class="backup-section">
         <h3>Restore</h3>
