@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-8Vrg_zc8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-cfBl_LG8.css">
+    <script type="module" crossorigin src="./assets/index-CFEhAUM4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BcOOvUhT.css">
   </head>
   <body>
     <header class="app-header">
@@ -807,6 +807,15 @@
             <label class="settings-check"><input type="radio" name="settings-theme" value="light" /> Light</label>
             <label class="settings-check"><input type="radio" name="settings-theme" value="dark" /> Dark</label>
           </div>
+        </fieldset>
+        <fieldset class="settings-group">
+          <legend>Accent color</legend>
+          <div id="accent-swatches" class="accent-swatches" role="radiogroup" aria-label="Accent color"></div>
+          <label class="practice-time">
+            <span>Or pick your own</span>
+            <input id="accent-custom" class="accent-custom" type="color" value="#5b4fd6" />
+          </label>
+          <p id="accent-status" class="backup-label" role="status"></p>
         </fieldset>
         <fieldset class="settings-group">
           <legend>Text size</legend>
