@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CJRW9yjU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Co0dvgzl.css">
+    <script type="module" crossorigin src="./assets/index-CgIb6sje.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-cfBl_LG8.css">
   </head>
   <body>
     <header class="app-header">
@@ -119,6 +119,8 @@
           <input id="search-input" class="search-input" type="search" placeholder="Search notes" aria-label="Search notes" title="Filters: tag:cs124 · is:missed · is:starred · is:due · is:pinned · is:new · title:heap · edited:7d · -word to leave one out · &quot;exact phrase&quot;. Ctrl+K (⌘K on a Mac) jumps to a note by its title." autocomplete="off" />
         </label>
         <p id="search-hint" class="search-hint" role="status" hidden></p>
+        <button id="save-search-button" class="text-button save-search-button" type="button" aria-haspopup="dialog" hidden>Save this search</button>
+        <div id="saved-searches" class="saved-searches" role="group" aria-label="Saved searches" hidden></div>
         <div class="sidebar-heading">
           <p class="sidebar-title"><span>Your notes</span><span id="note-count" class="note-count"></span></p>
           <div class="sidebar-buttons">
@@ -752,6 +754,22 @@
         <p id="rename-class-status" class="dialog-status" aria-live="polite"></p>
         <div class="dialog-actions">
           <button id="cancel-rename-class-button" class="secondary-button" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="save-search-dialog" class="backup-dialog practice-dialog" aria-labelledby="save-search-heading">
+      <h2 id="save-search-heading">Save this search</h2>
+      <form id="save-search-form" novalidate>
+        <p id="save-search-query" class="backup-intro"></p>
+        <label class="practice-time">
+          <span>Name for the chip</span>
+          <input id="save-search-name" type="text" maxlength="30" autocomplete="off" />
+        </label>
+        <p id="save-search-status" class="dialog-status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="cancel-save-search-button" class="secondary-button" type="button">Cancel</button>
           <button class="primary-button" type="submit">Save</button>
         </div>
       </form>
