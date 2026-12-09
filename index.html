@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CZtvhixw.js"></script>
+    <script type="module" crossorigin src="./assets/index-8Vrg_zc8.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-cfBl_LG8.css">
   </head>
   <body>
@@ -695,6 +695,12 @@
         <button id="export-anki-button" class="secondary-button" type="button">Download for Anki</button>
         <button id="export-csv-button" class="secondary-button" type="button">Download CSV</button>
         <p id="export-status" class="dialog-status" aria-live="polite"></p>
+      </section>
+      <section class="backup-section">
+        <h3>Import questions</h3>
+        <label class="backup-label" for="import-questions">Pick a CSV (Question, Answer, and optionally Class and Note columns, like the file Export makes) or an Anki text file. Each question becomes a heading in a new note; your other notes aren't touched.</label>
+        <input id="import-questions" class="import-files" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" />
+        <p id="import-questions-status" class="dialog-status" aria-live="polite"></p>
       </section>
       <section class="backup-section">
         <h3>Import Markdown files</h3>
